@@ -1,4 +1,7 @@
 {
-  "en_us": "SM",
-  "fr_fr": "SL"
+  "prefixe": {
+    "en_us": "SM",
+    "fr_fr": "SL"
+  },
+  "item_craft": "minecraft:orange_wool"
 }

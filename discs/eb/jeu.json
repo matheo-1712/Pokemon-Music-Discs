@@ -1,4 +1,7 @@
 {
-  "en_us": "SwSh",
-  "fr_fr": "EB"
+  "prefixe": {
+    "en_us": "SwSh",
+    "fr_fr": "EB"
+  },
+  "item_craft": "minecraft:light_gray_wool"
 }

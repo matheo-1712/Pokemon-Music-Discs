@@ -5,8 +5,8 @@
 #   musique.ogg quand musique.ogg n'existe pas encore ou que la source est plus récente.
 #   Partir d'une source de bonne qualité évite de recompresser un fichier déjà compressé ;
 # - sinon, un musique.ogg encore en stéréo est passé en mono.
-# Les fichiers qu'il reste à créer pour que le disque existe (disque.json, texture.png, jeu.json)
-# sont signalés.
+# Les fichiers qu'il reste à créer pour que le disque existe (disque.json, jeu.json) sont
+# signalés. Sans texture.png, le disque prend celle par défaut de son jeu ou de discs\.
 #
 # Pourquoi mono : Minecraft (OpenAL) ne spatialise que les sons mono. Une piste stéréo s'entend à
 # plein volume partout dans le monde, au lieu de baisser puis de se couper au-delà de 64 blocs du
@@ -19,8 +19,16 @@ param(
     [string]$Discs = (Join-Path $PSScriptRoot '..\discs')
 )
 
+# Accents lisibles aussi dans la console de Gradle et d'IntelliJ (UTF-8).
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+
 $audio = '.mp3', '.wav', '.flac', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.wma', '.aiff', '.aif'
 
+if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+    # Installé après l'ouverture de ce terminal : son PATH est périmé, on relit celui du système.
+    $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
+            [Environment]::GetEnvironmentVariable('Path', 'User')
+}
 if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
     Write-Host "ffmpeg introuvable. Installe-le avec : winget install Gyan.FFmpeg" -ForegroundColor Red
     exit 1
@@ -62,10 +70,12 @@ foreach ($dir in Get-ChildItem $Discs -Directory | Get-ChildItem -Directory) {
     $missing = @()
     if (-not (Test-Path $ogg)) { $missing += 'musique.ogg (ou une source.mp3/flac/wav...)' }
     if (-not (Test-Path (Join-Path $dir.FullName 'disque.json'))) { $missing += 'disque.json' }
-    if (-not (Test-Path (Join-Path $dir.FullName 'texture.png'))) { $missing += 'texture.png' }
     if (-not (Test-Path (Join-Path $dir.Parent.FullName 'jeu.json'))) { $missing += "..\jeu.json" }
     if ($missing) {
         Write-Host "    $label : reste à créer $($missing -join ', ')" -ForegroundColor Yellow
+    }
+    if (-not (Test-Path (Join-Path $dir.FullName 'texture.png'))) {
+        Write-Host "    $label : pas de texture.png, la texture par défaut sera utilisée"
     }
 }
 

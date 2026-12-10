@@ -1,4 +1,7 @@
 {
-  "en_us": "PLA",
-  "fr_fr": "LPA"
+  "prefixe": {
+    "en_us": "PLA",
+    "fr_fr": "LPA"
+  },
+  "item_craft": "minecraft:white_wool"
 }

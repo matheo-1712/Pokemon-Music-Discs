@@ -52,3 +52,22 @@ subprojects {
         }
     }
 }
+
+// Raccourcis (voir aussi .run/ pour IntelliJ)
+
+tasks.register('convertirMusiques', Exec) {
+    group = 'pokemon discs'
+    description = 'Convertit les source.* des disques en musique.ogg mono (tools/convertir-mono.ps1).'
+    commandLine 'powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', file('tools/convertir-mono.ps1')
+}
+
+tasks.register('verifierJars', Exec) {
+    group = 'pokemon discs'
+    description = 'Construit les deux jars puis les vérifie comme le fait la CI avant une release.'
+    dependsOn ':fabric:build', ':neoforge:build'
+    def version = project.version.toString()
+    commandLine 'python', file('.github/scripts/verify-release.py'),
+            file("fabric/build/libs/pokemon-music-discs-fabric-${version}.jar"),
+            file("neoforge/build/libs/pokemon-music-discs-neoforge-${version}.jar"),
+            version
+}

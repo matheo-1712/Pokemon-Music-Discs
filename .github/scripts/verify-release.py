@@ -22,8 +22,11 @@ def check_common(jar, names):
     if not discs:
         raise ValueError(f"No disc recipes in {jar.filename}")
     for disc in discs:
-        jar.getinfo(f"assets/{MOD_ID}/models/item/{disc}.json")
-        jar.getinfo(f"assets/{MOD_ID}/textures/item/{disc}.png")
+        model = json.loads(jar.read(f"assets/{MOD_ID}/models/item/{disc}.json"))
+        # The disc's own texture, or its game's default one, or the global default one.
+        for texture in model["textures"].values():
+            namespace, path = texture.split(":", 1)
+            jar.getinfo(f"assets/{namespace}/textures/{path}.png")
         ogg = jar.read(f"assets/{MOD_ID}/sounds/records/{disc}.ogg")
         header = ogg.find(b"\x01vorbis")
         # A stereo track is heard at full volume everywhere: only mono sounds fade with distance.

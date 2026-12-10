@@ -1,13 +1,22 @@
 // Génère tout ce dont un disque a besoin à partir du dossier discs/, un dossier par jeu puis un
 // dossier par disque. Le nom du dossier du disque est son ID (pokemon_disc:<disque>).
 //
-//   discs/<jeu>/jeu.json                 préfixe du jeu par langue : { "en_us": "SM", "fr_fr": "SL" }
+//   discs/<jeu>/jeu.json                 { "prefixe": { "en_us": "SM", "fr_fr": "SL" },
+//                                          "item_craft": "minecraft:orange_wool" }   (facultatif)
 //   discs/<jeu>/<disque>/disque.json     { "title": { "en_us": "...", "fr_fr": "..." },
 //                                          "ingredient": "minecraft:diamond",
 //                                          "comparator_output": 5 }   (facultatif, 1 à 15)
 //   discs/<jeu>/<disque>/musique.ogg     la piste, en mono (tools/convertir-mono.ps1)
-//   discs/<jeu>/<disque>/texture.png     la texture 16x16
+//   discs/<jeu>/<disque>/texture.png     la texture 16x16 (facultative, voir plus bas)
 //   discs/<jeu>/<disque>/source.*        facultatif : la piste d'origine (mp3, flac...), ignorée ici
+//
+// Textures, toutes en 16x16 :
+//   discs/<jeu>/<disque>/texture.png     propre au disque ; à défaut :
+//   discs/<jeu>/texture.png              texture par défaut des disques de ce jeu ; à défaut :
+//   discs/texture.png                    texture par défaut de tous les disques
+//
+// Recette, sans forme : 7 papiers + l'item_craft du jeu + l'ingrédient du disque.
+// Sans item_craft (jeu « autres ») : 8 papiers + l'ingrédient.
 //
 // Ajouter un disque = créer son dossier dans celui de son jeu, rien d'autre.
 // Le titre affiché devient « <préfixe> - <titre> », comme « C418 - 13 » pour les disques vanilla.
@@ -26,7 +35,7 @@ def resourcesOut = layout.buildDirectory.dir('generated/discs/resources')
 def javaOut = layout.buildDirectory.dir('generated/discs/java')
 
 def generateDiscs = tasks.register('generateDiscs') {
-    group = 'build'
+    group = 'pokemon discs'
     description = 'Génère les ressources et la liste des disques depuis discs/<jeu>/<disque>/.'
     // Les sources d'origine (source.*) ne servent qu'au script de conversion.
     inputs.files(fileTree(discsDir) { exclude '**/source.*' })
@@ -59,12 +68,16 @@ def generateDiscs = tasks.register('generateDiscs') {
         def discs = []          // [name, game, file] dans l'ordre : jeu puis disque
         def languages = new TreeSet<String>()
         def prefixes = [:]      // jeu -> [langue: préfixe]
+        def craftItems = [:]    // jeu -> item ajouté à la recette de tous ses disques (ou null)
 
         discsDir.listFiles().findAll { it.directory }.sort { it.name }.each { gameDir ->
             def gameFile = new File(gameDir, 'jeu.json')
             if (!gameFile.exists()) throw new GradleException("discs/${gameDir.name}/jeu.json manquant (préfixe du jeu par langue)")
-            prefixes[gameDir.name] = slurper.parse(gameFile, 'UTF-8')
-            languages.addAll(prefixes[gameDir.name].keySet())
+            def game = slurper.parse(gameFile, 'UTF-8')
+            if (!(game.prefixe instanceof Map)) throw new GradleException("discs/${gameDir.name}/jeu.json : \"prefixe\" manquant ({ \"en_us\": ..., \"fr_fr\": ... })")
+            prefixes[gameDir.name] = game.prefixe
+            craftItems[gameDir.name] = game.item_craft
+            languages.addAll(game.prefixe.keySet())
             gameDir.listFiles().findAll { it.directory }.sort { it.name }.each { discDir ->
                 def file = new File(discDir, 'disque.json')
                 if (!file.exists()) throw new GradleException("discs/${gameDir.name}/${discDir.name}/disque.json manquant")
@@ -74,9 +87,28 @@ def generateDiscs = tasks.register('generateDiscs') {
 
         def duplicates = discs.countBy { it.name }.findAll { it.value > 1 }.keySet()
         if (duplicates) throw new GradleException("Disques présents dans plusieurs jeux : ${duplicates.join(', ')}")
+        // Recette sans forme : 7 papiers + item du jeu + ingrédient du disque (8 papiers sans item du jeu).
+        def recipeOf = { disc ->
+            def items = craftItems[disc.game] ? ['minecraft:paper'] * 7 + [craftItems[disc.game]] : ['minecraft:paper'] * 8
+            items + [disc.data.ingredient]
+        }
+        // Deux disques avec la même recette : un seul serait craftable.
+        discs.findAll { it.data.ingredient }.groupBy { recipeOf(it).sort() }.findAll { it.value.size() > 1 }.each { recipe, same ->
+            throw new GradleException("Même recette pour ${same.collect { "${it.game}/${it.name}" }.join(' et ')} : change l'ingrédient de l'un d'eux")
+        }
         discs.each { disc ->
             if (!(disc.name ==~ /[a-z0-9_]+/)) throw new GradleException("${disc.name} : nom invalide (a-z, 0-9 et _ uniquement)")
             languages.addAll(disc.data.title.keySet())
+        }
+
+        // Copie une texture dans le jar (une seule fois par chemin) et renvoie son ID.
+        def useTexture = { File png, String path ->
+            def target = new File(res, "assets/pokemon_disc/textures/item/${path}.png")
+            if (!target.exists()) {
+                target.parentFile.mkdirs()
+                target.bytes = png.bytes
+            }
+            "pokemon_disc:item/${path}".toString()
         }
 
         def lang = languages.collectEntries { [(it): new TreeMap<String, String>()] }
@@ -84,9 +116,7 @@ def generateDiscs = tasks.register('generateDiscs') {
         discs.eachWithIndex { disc, i ->
             def where = "discs/${disc.game}/${disc.name}"
             def ogg = new File(disc.dir, 'musique.ogg')
-            def png = new File(disc.dir, 'texture.png')
             if (!ogg.exists()) throw new GradleException("${where}/musique.ogg manquant : lance tools/convertir-mono.ps1 si tu as une source")
-            if (!png.exists()) throw new GradleException("${where}/texture.png manquant")
             if (!disc.data.ingredient) throw new GradleException("${where}/disque.json : \"ingredient\" manquant")
             if (!disc.data.title?.en_us) throw new GradleException("${where}/disque.json : titre \"en_us\" manquant")
             def audio = readOgg(ogg)
@@ -95,9 +125,22 @@ def generateDiscs = tasks.register('generateDiscs') {
             int comparator = disc.data.comparator_output ?: (i % 15 + 1)
 
             project.copy { from ogg; into new File(res, 'assets/pokemon_disc/sounds/records'); rename { "${disc.name}.ogg" } }
-            project.copy { from png; into new File(res, 'assets/pokemon_disc/textures/item'); rename { "${disc.name}.png" } }
+            // Texture du disque, sinon celle de son jeu, sinon celle par défaut.
+            def textures = [:]
+            def own = new File(disc.dir, 'texture.png')
+            def gameDefault = new File(disc.dir.parentFile, 'texture.png')
+            def globalDefault = new File(discsDir, 'texture.png')
+            if (own.exists()) {
+                textures.layer0 = useTexture(own, disc.name)
+            } else if (gameDefault.exists()) {
+                textures.layer0 = useTexture(gameDefault, "defaut/${disc.game}")
+            } else if (globalDefault.exists()) {
+                textures.layer0 = useTexture(globalDefault, 'defaut')
+            } else {
+                throw new GradleException("${where} : pas de texture.png, ni dans discs/${disc.game}/ ni dans discs/")
+            }
             write(new File(res, "assets/pokemon_disc/models/item/${disc.name}.json"),
-                    [parent: 'minecraft:item/template_music_disc', textures: [layer0: "pokemon_disc:item/${disc.name}"]])
+                    [parent: 'minecraft:item/template_music_disc', textures: textures])
             sounds["music_disc.${disc.name}"] = [sounds: [[name: "pokemon_disc:records/${disc.name}", stream: true]]]
             write(new File(res, "data/pokemon_disc/jukebox_song/${disc.name}.json"), [
                     sound_event      : "pokemon_disc:music_disc.${disc.name}",
@@ -107,7 +150,7 @@ def generateDiscs = tasks.register('generateDiscs') {
             write(new File(res, "data/pokemon_disc/recipe/${disc.name}.json"), [
                     type       : 'minecraft:crafting_shapeless',
                     category   : 'misc',
-                    ingredients: ([[item: 'minecraft:paper']] * 8) + [[item: disc.data.ingredient]],
+                    ingredients: recipeOf(disc).collect { [item: it] },
                     result     : [id: "pokemon_disc:${disc.name}", count: 1]])
 
             languages.each { language ->

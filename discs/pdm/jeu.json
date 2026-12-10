@@ -1,4 +1,7 @@
 {
-  "en_us": "PMD",
-  "fr_fr": "PDM"
+  "prefixe": {
+    "en_us": "PMD",
+    "fr_fr": "PDM"
+  },
+  "item_craft": "minecraft:cyan_wool"
 }

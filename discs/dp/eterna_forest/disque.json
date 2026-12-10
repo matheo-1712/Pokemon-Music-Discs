@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Eterna Forest",
+    "fr_fr": "Forêt de Vestigion"
+  },
+  "ingredient": "minecraft:oak_sapling",
+  "comparator_output": 2
+}

@@ -2,7 +2,7 @@
 
 # 🎵 Pokémon Music Discs
 
-**A Minecraft mod (Fabric & NeoForge)** that adds **21 custom music discs** inspired by the Pokémon universe, all craftable in survival mode.
+**A Minecraft mod (Fabric & NeoForge)** that adds **22 custom music discs** inspired by the Pokémon universe, all craftable in survival mode.
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green?style=for-the-badge&logo=minecraft)](https://minecraft.net)
 [![Cobblemon](https://img.shields.io/badge/Compatible-Cobblemon-blue?style=for-the-badge)](https://cobblemon.com)
@@ -71,17 +71,37 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 ## 🛠️ Crafting Recipes
 
 > [!NOTE]
-> All discs share the same crafting pattern: **8 Paper + 1 unique ingredient** in a crafting table (shapeless recipe — item order doesn't matter).
+> Each disc is crafted with **7 Paper + its game's item + its ingredient** in a crafting table (shapeless recipe — item order doesn't matter).
 
 ```
-[ Paper ] [ Paper ] [ Paper ]
+[ Paper ] [ Paper ]  [ Paper  ]
 [ Paper ] [INGREDIENT] [ Paper ]
-[ Paper ] [ Paper ] [ Paper ]
+[ Paper ] [ Paper ]  [GAME ITEM]
 ```
+
+### Item of each game
+
+The item is set by `item_craft` in `discs/<game>/jeu.json`.
+
+| 🎮 Game | 🧶 Game item |
+|---|---|
+| **DP** (`dp/`) | Light blue wool (`minecraft:light_blue_wool`) |
+| **XY** (`xy/`) | Blue wool (`minecraft:blue_wool`) |
+| **PMD** (`pdm/`) | Cyan wool (`minecraft:cyan_wool`) |
+| **SM** (`sl/`) | Orange wool (`minecraft:orange_wool`) |
+| **USUM** (`usul/`) | Purple wool (`minecraft:purple_wool`) |
+| **SV** (`ev/`) | Red wool (`minecraft:red_wool`) |
+| **SwSh** (`eb/`) | Light gray wool (`minecraft:light_gray_wool`) |
+| **B2W2** (`n2b2/`) | Black wool (`minecraft:black_wool`) |
+| **ORAS** (`rosa/`) | Green wool (`minecraft:green_wool`) |
+| **PLA** (`lpa/`) | White wool (`minecraft:white_wool`) |
+| **ZA** (`za/`) | Lime wool (`minecraft:lime_wool`) |
+| No game (`autres/`) | — (8 paper) |
+
 
 ### Recipe Table
 
-| 🎵 Disc | 🔑 Central Ingredient | 🎨 Theme |
+| 🎵 Disc | 🔑 Ingredient | 🎨 Theme |
 |---|---|---|
 | **SM - Battle! Lusamine** | `minecraft:packed_ice` | ❄️ Electric / Fairy |
 | **Battle! Red** | `minecraft:red_dye` | 🔴 Legendary |
@@ -104,6 +124,7 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 | **USUM - Battle! Ultra Necrozma** | `minecraft:glowstone_dust` | ✨ Ultra Space |
 | **SwSh - Battle! Bede** | `minecraft:honeycomb` | 🍯 Battle |
 | **SwSh - Zacian Illusion** | `minecraft:prismarine_crystals` | 🧊 Fairy |
+| **DP - Eterna Forest** | `minecraft:oak_sapling` | 🌳 Sinnoh Forest |
 
 ---
 
@@ -135,6 +156,7 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 | 19 | USUM - Battle! Ultra Necrozma | USUL - Combat contre Ultra-Necrozma | `pokemon_disc:ultranecrozma_battle` |
 | 20 | SwSh - Battle! Bede | EB - Combat contre Travis | `pokemon_disc:travis_battle` |
 | 21 | SwSh - Zacian Illusion | EB - Illusion de Zacian | `pokemon_disc:zacian_illusion` |
+| 22 | DP - Eterna Forest | DP - Forêt de Vestigion | `pokemon_disc:eterna_forest` |
 
 </details>
 
@@ -145,12 +167,14 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 ```
 Pokemon-Music-Discs/
 ├── discs/                          # The discs: one folder per game, then one per disc
+│   ├── texture.png                 # Default texture for every disc
 │   ├── sl/
-│   │   ├── jeu.json                # Game prefix: { "en_us": "SM", "fr_fr": "SL" }
+│   │   ├── jeu.json                # Game prefix per language + the game's crafting item
+│   │   ├── texture.png             # Optional: default texture for the game's discs
 │   │   ├── gladio_battle/          # Folder name = disc ID
 │   │   │   ├── disque.json         # Title, crafting ingredient
 │   │   │   ├── musique.ogg         # Mono track
-│   │   │   ├── texture.png         # 16×16 texture
+│   │   │   ├── texture.png         # Optional: the disc's 16×16 texture
 │   │   │   └── source.flac         # Optional: original track (not versioned)
 │   │   └── guzma_battle/ …
 │   ├── ev/ …
@@ -161,6 +185,7 @@ Pokemon-Music-Discs/
 ├── gradle/discs.gradle             # Generates items, sounds, recipes, translations… from discs/
 ├── gradle/publish.gradle           # Modrinth / CurseForge publishing
 ├── tools/convertir-mono.ps1        # Audio conversion (source.* → mono musique.ogg)
+├── .run/                           # IntelliJ shortcuts
 └── .github/                        # Build & release workflows
 ```
 
@@ -168,7 +193,7 @@ Pokemon-Music-Discs/
 
 1. Create its folder inside its game's folder, for example `discs/ev/nemona_battle/`. The folder name becomes the item ID (`pokemon_disc:nemona_battle`).
 2. Put in it:
-   - `texture.png`: the 16×16 texture
+   - `texture.png` (optional): the 16×16 texture. Without it, the disc uses `discs/<game>/texture.png`, or else `discs/texture.png`.
    - `disque.json`:
      ```json
      {
@@ -179,11 +204,30 @@ Pokemon-Music-Discs/
    - the music: either `musique.ogg` directly, **in mono**, or the original track named `source.mp3` (or `.flac`, `.wav`…), then run `.\tools\convertir-mono.ps1` to create `musique.ogg`.
 3. Build: `./gradlew build`
 
-Everything else is generated: the item, the sound, the jukebox song (length read from the .ogg), the recipe (8 paper + the ingredient), the translations and the `c:music_discs` tag. The displayed title automatically gets the game prefix in each language: "SV - Battle! Nemona", "EV - Combat contre Menzi".
+Everything else is generated: the item, the sound, the jukebox song (length read from the .ogg), the recipe (7 paper + the game item + the ingredient), the translations and the `c:music_discs` tag. The displayed title automatically gets the game prefix in each language: "SV - Battle! Nemona", "EV - Combat contre Menzi".
 
-- **New game**: create `discs/<game>/jeu.json` with its abbreviation in each language.
+- **New game**: create `discs/<game>/jeu.json`:
+  ```json
+  { "prefixe": { "en_us": "SV", "fr_fr": "EV" }, "item_craft": "minecraft:red_wool" }
+  ```
+  `item_craft` is optional: without it, the game's discs are crafted with 8 paper.
+- **Ingredients**: two discs of the same game need different ingredients; the build rejects identical recipes.
 - **Comparator signal**: optional, add `"comparator_output": 1` to 15 to `disque.json`.
 - **Changing a track**: replace `source.*` and run the script again; it only reconverts sources newer than their `musique.ogg`. The build rejects stereo tracks, which would be heard everywhere in the world.
+
+### ⌨️ IntelliJ shortcuts
+
+The `.run/` folder adds these to IntelliJ's run configurations menu (folder **Pokemon Discs**):
+
+| Shortcut | Gradle task | Purpose |
+|---|---|---|
+| Convertir les musiques (mono) | `convertirMusiques` | Converts `source.*` files into mono `musique.ogg` |
+| Générer les disques | `:common:generateDiscs` | Regenerates the resources from `discs/` |
+| Compiler le mod | `build` | Builds the Fabric and NeoForge jars |
+| Lancer le jeu (NeoForge) | `:neoforge:runClient` | NeoForge test client |
+| Lancer le jeu (Fabric) | `:fabric:runClient` | Fabric test client |
+| Vérifier les jars | `verifierJars` | Builds then checks the jars like CI does |
+| Nettoyer | `clean` | Deletes build files |
 
 ---
 

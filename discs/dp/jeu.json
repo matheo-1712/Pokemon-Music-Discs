@@ -1,4 +1,7 @@
 {
-  "en_us": "DP",
-  "fr_fr": "DP"
+  "prefixe": {
+    "en_us": "DP",
+    "fr_fr": "DP"
+  },
+  "item_craft": "minecraft:light_blue_wool"
 }
