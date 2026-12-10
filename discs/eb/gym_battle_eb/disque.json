@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Battle! Gym Leader",
+    "fr_fr": "Combat contre un Champion d'Arène"
+  },
+  "ingredient": "minecraft:gold_ingot",
+  "comparator_output": 9
+}

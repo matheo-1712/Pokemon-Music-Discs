@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Final Boss",
+    "fr_fr": "Boss final"
+  },
+  "ingredient": "minecraft:nether_star",
+  "comparator_output": 6
+}

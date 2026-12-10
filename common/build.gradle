@@ -1,0 +1,11 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+// Minecraft vanilla uniquement : le code ici ne dépend d'aucun loader.
+neoForge {
+    neoFormVersion = project.neoform_version
+}
+
+// Disques : discs/<jeu>/ -> ressources et liste générées (voir gradle/discs.gradle)
+apply from: rootProject.file('gradle/discs.gradle')

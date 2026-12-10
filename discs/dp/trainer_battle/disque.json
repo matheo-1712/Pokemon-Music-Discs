@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Trainer Battle",
+    "fr_fr": "Combat contre un Dresseur"
+  },
+  "ingredient": "minecraft:iron_ingot",
+  "comparator_output": 2
+}

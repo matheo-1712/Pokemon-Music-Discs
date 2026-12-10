@@ -1,2 +1,9 @@
 .idea
 temp
+.gradle/
+build/
+run/
+runs/
+out/
+# Pistes d'origine des disques (mp3, flac...) : lourdes, seule musique.ogg est versionnée
+discs/**/source.*

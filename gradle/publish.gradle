@@ -1,0 +1,58 @@
+// Publication Modrinth / CurseForge, appliquée à :fabric et :neoforge (voir .github/workflows/release.yml).
+//
+// Sans jeton, tout se fait à blanc : les fichiers sont écrits dans build/publishMods au lieu d'être
+// envoyés, donc `./gradlew publishMods` reste sans risque en local. La CI lance chaque plateforme à
+// part (`publishModrinth`, `publishCurseforge`) avec son seul jeton.
+apply plugin: 'me.modmuss50.mod-publish-plugin'
+
+def loader = project.name
+def isFabric = loader == 'fabric'
+// Pris ici exprès : dans `publishMods`, `version` désigne la propriété de l'extension.
+def modVersion = project.version.toString()
+def publishedVersion = "${modVersion}-${loader}"
+def releaseType = providers.gradleProperty('release_type').getOrElse('stable').toUpperCase()
+
+publishMods {
+    // Fabric : `remapJar`, pas `jar`. En CI, on publie le jar déjà construit et vérifié par le job `build`.
+    file = providers.gradleProperty('release_file')
+            .map { rootProject.layout.projectDirectory.file(it) }
+            .orElse(tasks.named(isFabric ? 'remapJar' : 'jar').flatMap { it.archiveFile })
+    displayName = "Pokemon Music Discs ${publishedVersion}"
+    version = publishedVersion
+    type = me.modmuss50.mpp.ReleaseType.valueOf(releaseType)
+    modLoaders.add(loader)
+
+    // Le workflow passe ici le texte de la release GitHub. En local, un simple lien.
+    changelog = providers.environmentVariable('CHANGELOG')
+            .orElse("See https://github.com/matheo-1712/Pokemon-Music-Discs/releases/tag/v${modVersion}".toString())
+
+    dryRun = providers.environmentVariable('MODRINTH_TOKEN').orNull == null &&
+            providers.environmentVariable('CURSEFORGE_TOKEN').orNull == null
+
+    modrinth {
+        accessToken = providers.environmentVariable('MODRINTH_TOKEN').orElse('dry-run')
+        projectId = providers.gradleProperty('modrinth_id')
+        minecraftVersions.add(providers.gradleProperty('minecraft_version').get())
+        // Items et recettes côté serveur, textures et sons côté client.
+        environment = CLIENT_AND_SERVER
+        if (isFabric) {
+            requires {
+                slug = 'fabric-api'
+                version = providers.gradleProperty('fabric_api_version')
+            }
+        }
+    }
+
+    // CurseForge en pause tant que curseforge_id est vide dans gradle.properties.
+    if (providers.gradleProperty('curseforge_id').getOrElse('')) curseforge {
+        accessToken = providers.environmentVariable('CURSEFORGE_TOKEN').orElse('dry-run')
+        projectId = providers.gradleProperty('curseforge_id')
+        minecraftVersions.add(providers.gradleProperty('minecraft_version').get())
+        javaVersions.add(JavaVersion.VERSION_21)
+        clientRequired = true
+        serverRequired = true
+        if (isFabric) {
+            requires('fabric-api')
+        }
+    }
+}
