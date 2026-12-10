@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Pokémon Music Discs Logo"/>
+
 Pokémon Music Discs is an open source Minecraft mod which adds 23 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
 
 ## Features
