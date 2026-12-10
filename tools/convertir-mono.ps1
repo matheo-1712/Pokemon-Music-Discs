@@ -1,11 +1,12 @@
-﻿# Prépare les pistes des disques pour Minecraft : .ogg Vorbis, mono, 44,1 kHz.
+﻿# Prépare la piste de chaque disque pour Minecraft : musique.ogg en Vorbis, mono, 44,1 kHz.
 #
-# 1. Chaque fichier audio de tools\sources\ (mp3, wav, flac, m4a, ogg, opus...) est converti en
-#    <nom>.ogg, où <nom> est le nom du fichier :
-#    - si le disque existe déjà dans discs\<jeu>\, sa piste est remplacée ;
-#    - sinon, range la source dans tools\sources\<jeu>\ pour créer discs\<jeu>\<nom>.ogg.
-#    Partir d'une source de bonne qualité évite de recompresser un fichier déjà compressé.
-# 2. Toute piste de discs\ encore en stéréo est passée en mono.
+# Pour chaque dossier discs\<jeu>\<disque>\ :
+# - s'il contient une source (source.mp3, source.flac, source.wav...), elle est convertie en
+#   musique.ogg quand musique.ogg n'existe pas encore ou que la source est plus récente.
+#   Partir d'une source de bonne qualité évite de recompresser un fichier déjà compressé ;
+# - sinon, un musique.ogg encore en stéréo est passé en mono.
+# Les fichiers qu'il reste à créer pour que le disque existe (disque.json, texture.png, jeu.json)
+# sont signalés.
 #
 # Pourquoi mono : Minecraft (OpenAL) ne spatialise que les sons mono. Une piste stéréo s'entend à
 # plein volume partout dans le monde, au lieu de baisser puis de se couper au-delà de 64 blocs du
@@ -15,7 +16,6 @@
 # Nécessite ffmpeg (winget install Gyan.FFmpeg). Recompiler le mod ensuite (gradlew build).
 
 param(
-    [string]$Sources = (Join-Path $PSScriptRoot 'sources'),
     [string]$Discs = (Join-Path $PSScriptRoot '..\discs')
 )
 
@@ -39,45 +39,36 @@ function Convert-Track([string]$src, [string]$out) {
     return $true
 }
 
-# 1. Sources, quel que soit leur format
-$converted = @{}
-if (Test-Path $Sources) {
-    foreach ($src in Get-ChildItem $Sources -File -Recurse | Where-Object { $audio -contains $_.Extension.ToLower() }) {
-        $name = $src.BaseName
-        $existing = Get-ChildItem $Discs -Recurse -File | Where-Object { $_.BaseName -eq $name } | Select-Object -First 1
-        if ($existing) {
-            $gameDir = $existing.Directory.FullName
-        } elseif ($src.Directory.FullName -ne (Resolve-Path $Sources).Path) {
-            $gameDir = Join-Path $Discs $src.Directory.Name
-        } else {
-            Write-Host "--  $($src.Name) : nouveau disque, range-le dans tools\sources\<jeu>\ pour savoir où le créer" -ForegroundColor Yellow
-            continue
+$done = 0
+foreach ($dir in Get-ChildItem $Discs -Directory | Get-ChildItem -Directory) {
+    $label = "$($dir.Parent.Name)\$($dir.Name)"
+    $ogg = Join-Path $dir.FullName 'musique.ogg'
+    $source = Get-ChildItem $dir.FullName -File -Filter 'source.*' |
+        Where-Object { $audio -contains $_.Extension.ToLower() } | Select-Object -First 1
+
+    if ($source -and (-not (Test-Path $ogg) -or $source.LastWriteTime -gt (Get-Item $ogg).LastWriteTime)) {
+        if (Convert-Track $source.FullName $ogg) {
+            Write-Host "OK  $label : $($source.Name) -> musique.ogg" -ForegroundColor Green
+            $done++
         }
-        New-Item -ItemType Directory -Force $gameDir | Out-Null
-        $game = Split-Path $gameDir -Leaf
-        if (Convert-Track $src.FullName (Join-Path $gameDir "$name.ogg")) {
-            $converted[$name] = $true
-            Write-Host "OK  discs\$game\$name.ogg" -ForegroundColor Green
-            $missing = @()
-            if (-not (Test-Path (Join-Path $gameDir 'jeu.json'))) { $missing += 'jeu.json' }
-            if (-not (Test-Path (Join-Path $gameDir "$name.json"))) { $missing += "$name.json" }
-            if (-not (Test-Path (Join-Path $gameDir "$name.png"))) { $missing += "$name.png" }
-            if ($missing) {
-                Write-Host "    reste à créer dans discs\$game\ : $($missing -join ', ')" -ForegroundColor Yellow
-            }
+    } elseif (Test-Path $ogg) {
+        $channels = ffprobe -v error -select_streams a:0 -show_entries stream=channels -of csv=p=0 $ogg
+        if ($channels -ne '1' -and (Convert-Track $ogg $ogg)) {
+            Write-Host "OK  $label : musique.ogg passé en mono" -ForegroundColor Green
+            $done++
         }
+    }
+
+    $missing = @()
+    if (-not (Test-Path $ogg)) { $missing += 'musique.ogg (ou une source.mp3/flac/wav...)' }
+    if (-not (Test-Path (Join-Path $dir.FullName 'disque.json'))) { $missing += 'disque.json' }
+    if (-not (Test-Path (Join-Path $dir.FullName 'texture.png'))) { $missing += 'texture.png' }
+    if (-not (Test-Path (Join-Path $dir.Parent.FullName 'jeu.json'))) { $missing += "..\jeu.json" }
+    if ($missing) {
+        Write-Host "    $label : reste à créer $($missing -join ', ')" -ForegroundColor Yellow
     }
 }
 
-# 2. Pistes déjà en place mais encore en stéréo
-foreach ($ogg in Get-ChildItem $Discs -Filter *.ogg -Recurse) {
-    if ($converted[$ogg.BaseName]) { continue }
-    $channels = ffprobe -v error -select_streams a:0 -show_entries stream=channels -of csv=p=0 $ogg.FullName
-    if ($channels -ne '1' -and (Convert-Track $ogg.FullName $ogg.FullName)) {
-        Write-Host "OK  discs\$($ogg.Directory.Name)\$($ogg.Name) (passé en mono)" -ForegroundColor Green
-    }
-}
-
-if ($converted.Count -eq 0) {
-    Write-Host "Aucune source convertie depuis $Sources ; seules les pistes stéréo de discs\ ont été vérifiées."
+if ($done -eq 0) {
+    Write-Host "Toutes les pistes sont déjà à jour et en mono."
 }

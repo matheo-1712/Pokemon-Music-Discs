@@ -144,42 +144,46 @@ En créatif, les disques se trouvent dans l'onglet **Outils et utilitaires**. Vo
 
 ```
 Pokemon-Music-Discs/
-├── discs/                      # Les disques, rangés par jeu
+├── discs/                          # Les disques : un dossier par jeu, puis un par disque
 │   ├── sl/
-│   │   ├── jeu.json            # Préfixe du jeu : { "en_us": "SM", "fr_fr": "SL" }
-│   │   ├── gladio_battle.json  # Titre, ingrédient du craft
-│   │   ├── gladio_battle.ogg   # Piste en mono
-│   │   └── gladio_battle.png   # Texture 16×16
+│   │   ├── jeu.json                # Préfixe du jeu : { "en_us": "SM", "fr_fr": "SL" }
+│   │   ├── gladio_battle/          # Nom du dossier = ID du disque
+│   │   │   ├── disque.json         # Titre, ingrédient du craft
+│   │   │   ├── musique.ogg         # Piste en mono
+│   │   │   ├── texture.png         # Texture 16×16
+│   │   │   └── source.flac         # Facultatif : piste d'origine (non versionnée)
+│   │   └── guzma_battle/ …
 │   ├── ev/ …
-│   └── autres/                 # Disques sans jeu (préfixe vide)
-├── common/                     # Code partagé par les deux loaders
-├── fabric/                     # Enregistrement via Fabric API
-├── neoforge/                   # Enregistrement via DeferredRegister
-├── gradle/discs.gradle         # Génère items, sons, recettes, traductions… depuis discs/
-├── gradle/publish.gradle       # Publication Modrinth / CurseForge
-├── tools/convertir-mono.ps1    # Conversion audio (mp3, wav, flac… → .ogg mono)
-└── .github/                    # Workflows build & release
+│   └── autres/                     # Disques sans jeu (préfixe vide)
+├── common/                         # Code partagé par les deux loaders
+├── fabric/                         # Enregistrement via Fabric API
+├── neoforge/                       # Enregistrement via DeferredRegister
+├── gradle/discs.gradle             # Génère items, sons, recettes, traductions… depuis discs/
+├── gradle/publish.gradle           # Publication Modrinth / CurseForge
+├── tools/convertir-mono.ps1        # Conversion audio (source.* → musique.ogg mono)
+└── .github/                        # Workflows build & release
 ```
 
 ### ➕ Ajouter un disque
 
-1. Dépose trois fichiers dans le dossier de son jeu, par exemple `discs/ev/` :
-   - `mon_disque.ogg` : la piste **en mono**
-   - `mon_disque.png` : la texture 16×16
-   - `mon_disque.json` :
+1. Crée son dossier dans celui de son jeu, par exemple `discs/ev/nemona_battle/`. Le nom du dossier devient l'ID de l'item (`pokemon_disc:nemona_battle`).
+2. Mets-y :
+   - `texture.png` : la texture 16×16
+   - `disque.json` :
      ```json
      {
        "title": { "en_us": "Battle! Nemona", "fr_fr": "Combat contre Menzi" },
        "ingredient": "minecraft:diamond"
      }
      ```
-2. Compile : `./gradlew build`
+   - la musique : soit directement `musique.ogg` **en mono**, soit la piste d'origine nommée `source.mp3` (ou `.flac`, `.wav`…), puis lance `.\tools\convertir-mono.ps1` pour créer `musique.ogg`.
+3. Compile : `./gradlew build`
 
-Tout le reste est généré : l'item `pokemon_disc:mon_disque`, le son, la chanson (durée lue dans le .ogg), la recette (8 papiers + l'ingrédient), les traductions et le tag `c:music_discs`. Le titre affiché reçoit automatiquement le préfixe du jeu dans chaque langue : « EV - Combat contre Menzi », « SV - Battle! Nemona ».
+Tout le reste est généré : l'item, le son, la chanson (durée lue dans le .ogg), la recette (8 papiers + l'ingrédient), les traductions et le tag `c:music_discs`. Le titre affiché reçoit automatiquement le préfixe du jeu dans chaque langue : « EV - Combat contre Menzi », « SV - Battle! Nemona ».
 
 - **Nouveau jeu** : crée `discs/<jeu>/jeu.json` avec son abréviation dans chaque langue.
-- **Signal du comparateur** : facultatif, ajoute `"comparator_output": 1` à 15 dans le .json du disque.
-- **Piste dans un autre format** : place-la dans `tools/sources/<jeu>/mon_disque.mp3` (ou wav, flac…) et lance `.\tools\convertir-mono.ps1`. Le build refuse les pistes stéréo, qui s'entendraient partout dans le monde.
+- **Signal du comparateur** : facultatif, ajoute `"comparator_output": 1` à 15 dans `disque.json`.
+- **Changer une musique** : remplace `source.*` puis relance le script ; il ne reconvertit que les sources plus récentes que leur `musique.ogg`. Le build refuse les pistes stéréo, qui s'entendraient partout dans le monde.
 
 ---
 

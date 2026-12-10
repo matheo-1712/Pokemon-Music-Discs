@@ -144,42 +144,46 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 
 ```
 Pokemon-Music-Discs/
-├── discs/                      # The discs, sorted by game
+├── discs/                          # The discs: one folder per game, then one per disc
 │   ├── sl/
-│   │   ├── jeu.json            # Game prefix: { "en_us": "SM", "fr_fr": "SL" }
-│   │   ├── gladio_battle.json  # Title, crafting ingredient
-│   │   ├── gladio_battle.ogg   # Mono track
-│   │   └── gladio_battle.png   # 16×16 texture
+│   │   ├── jeu.json                # Game prefix: { "en_us": "SM", "fr_fr": "SL" }
+│   │   ├── gladio_battle/          # Folder name = disc ID
+│   │   │   ├── disque.json         # Title, crafting ingredient
+│   │   │   ├── musique.ogg         # Mono track
+│   │   │   ├── texture.png         # 16×16 texture
+│   │   │   └── source.flac         # Optional: original track (not versioned)
+│   │   └── guzma_battle/ …
 │   ├── ev/ …
-│   └── autres/                 # Discs without a game (empty prefix)
-├── common/                     # Code shared by both loaders
-├── fabric/                     # Registration via Fabric API
-├── neoforge/                   # Registration via DeferredRegister
-├── gradle/discs.gradle         # Generates items, sounds, recipes, translations… from discs/
-├── gradle/publish.gradle       # Modrinth / CurseForge publishing
-├── tools/convertir-mono.ps1    # Audio conversion (mp3, wav, flac… → mono .ogg)
-└── .github/                    # Build & release workflows
+│   └── autres/                     # Discs without a game (empty prefix)
+├── common/                         # Code shared by both loaders
+├── fabric/                         # Registration via Fabric API
+├── neoforge/                       # Registration via DeferredRegister
+├── gradle/discs.gradle             # Generates items, sounds, recipes, translations… from discs/
+├── gradle/publish.gradle           # Modrinth / CurseForge publishing
+├── tools/convertir-mono.ps1        # Audio conversion (source.* → mono musique.ogg)
+└── .github/                        # Build & release workflows
 ```
 
 ### ➕ Adding a disc
 
-1. Drop three files in its game's folder, for example `discs/ev/`:
-   - `my_disc.ogg`: the track, **in mono**
-   - `my_disc.png`: the 16×16 texture
-   - `my_disc.json`:
+1. Create its folder inside its game's folder, for example `discs/ev/nemona_battle/`. The folder name becomes the item ID (`pokemon_disc:nemona_battle`).
+2. Put in it:
+   - `texture.png`: the 16×16 texture
+   - `disque.json`:
      ```json
      {
        "title": { "en_us": "Battle! Nemona", "fr_fr": "Combat contre Menzi" },
        "ingredient": "minecraft:diamond"
      }
      ```
-2. Build: `./gradlew build`
+   - the music: either `musique.ogg` directly, **in mono**, or the original track named `source.mp3` (or `.flac`, `.wav`…), then run `.\tools\convertir-mono.ps1` to create `musique.ogg`.
+3. Build: `./gradlew build`
 
-Everything else is generated: the `pokemon_disc:my_disc` item, the sound, the jukebox song (length read from the .ogg), the recipe (8 paper + the ingredient), the translations and the `c:music_discs` tag. The displayed title automatically gets the game prefix in each language: "SV - Battle! Nemona", "EV - Combat contre Menzi".
+Everything else is generated: the item, the sound, the jukebox song (length read from the .ogg), the recipe (8 paper + the ingredient), the translations and the `c:music_discs` tag. The displayed title automatically gets the game prefix in each language: "SV - Battle! Nemona", "EV - Combat contre Menzi".
 
 - **New game**: create `discs/<game>/jeu.json` with its abbreviation in each language.
-- **Comparator signal**: optional, add `"comparator_output": 1` to 15 to the disc's .json.
-- **Track in another format**: put it in `tools/sources/<game>/my_disc.mp3` (or wav, flac…) and run `.\tools\convertir-mono.ps1`. The build rejects stereo tracks, which would be heard everywhere in the world.
+- **Comparator signal**: optional, add `"comparator_output": 1` to 15 to `disque.json`.
+- **Changing a track**: replace `source.*` and run the script again; it only reconverts sources newer than their `musique.ogg`. The build rejects stereo tracks, which would be heard everywhere in the world.
 
 ---
 

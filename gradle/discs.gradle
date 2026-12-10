@@ -1,13 +1,15 @@
-// Génère tout ce dont un disque a besoin à partir du dossier discs/, rangé par jeu :
+// Génère tout ce dont un disque a besoin à partir du dossier discs/, un dossier par jeu puis un
+// dossier par disque. Le nom du dossier du disque est son ID (pokemon_disc:<disque>).
 //
-//   discs/<jeu>/jeu.json        préfixe du jeu par langue : { "en_us": "SM", "fr_fr": "SL" }
-//   discs/<jeu>/<disque>.json   { "title": { "en_us": "...", "fr_fr": "..." },
-//                                 "ingredient": "minecraft:diamond",
-//                                 "comparator_output": 5 }   (facultatif, 1 à 15)
-//   discs/<jeu>/<disque>.ogg    la piste, en mono (tools/convertir-mono.ps1)
-//   discs/<jeu>/<disque>.png    la texture 16x16
+//   discs/<jeu>/jeu.json                 préfixe du jeu par langue : { "en_us": "SM", "fr_fr": "SL" }
+//   discs/<jeu>/<disque>/disque.json     { "title": { "en_us": "...", "fr_fr": "..." },
+//                                          "ingredient": "minecraft:diamond",
+//                                          "comparator_output": 5 }   (facultatif, 1 à 15)
+//   discs/<jeu>/<disque>/musique.ogg     la piste, en mono (tools/convertir-mono.ps1)
+//   discs/<jeu>/<disque>/texture.png     la texture 16x16
+//   discs/<jeu>/<disque>/source.*        facultatif : la piste d'origine (mp3, flac...), ignorée ici
 //
-// Ajouter un disque = déposer ces trois fichiers dans le dossier de son jeu, rien d'autre.
+// Ajouter un disque = créer son dossier dans celui de son jeu, rien d'autre.
 // Le titre affiché devient « <préfixe> - <titre> », comme « C418 - 13 » pour les disques vanilla.
 // Sont générés : la liste des disques pour le code (DiscList), l'item, son modèle et sa texture,
 // le son et sounds.json, le jukebox_song (durée lue dans le .ogg), la recette, les traductions et
@@ -25,8 +27,9 @@ def javaOut = layout.buildDirectory.dir('generated/discs/java')
 
 def generateDiscs = tasks.register('generateDiscs') {
     group = 'build'
-    description = 'Génère les ressources et la liste des disques depuis discs/<jeu>/.'
-    inputs.dir(discsDir)
+    description = 'Génère les ressources et la liste des disques depuis discs/<jeu>/<disque>/.'
+    // Les sources d'origine (source.*) ne servent qu'au script de conversion.
+    inputs.files(fileTree(discsDir) { exclude '**/source.*' })
     outputs.dir(resourcesOut)
     outputs.dir(javaOut)
 
@@ -62,8 +65,10 @@ def generateDiscs = tasks.register('generateDiscs') {
             if (!gameFile.exists()) throw new GradleException("discs/${gameDir.name}/jeu.json manquant (préfixe du jeu par langue)")
             prefixes[gameDir.name] = slurper.parse(gameFile, 'UTF-8')
             languages.addAll(prefixes[gameDir.name].keySet())
-            gameDir.listFiles().findAll { it.name.endsWith('.json') && it.name != 'jeu.json' }.sort { it.name }.each { file ->
-                discs << [name: file.name - '.json', game: gameDir.name, dir: gameDir, data: slurper.parse(file, 'UTF-8')]
+            gameDir.listFiles().findAll { it.directory }.sort { it.name }.each { discDir ->
+                def file = new File(discDir, 'disque.json')
+                if (!file.exists()) throw new GradleException("discs/${gameDir.name}/${discDir.name}/disque.json manquant")
+                discs << [name: discDir.name, game: gameDir.name, dir: discDir, data: slurper.parse(file, 'UTF-8')]
             }
         }
 
@@ -78,19 +83,19 @@ def generateDiscs = tasks.register('generateDiscs') {
         def sounds = new LinkedHashMap()
         discs.eachWithIndex { disc, i ->
             def where = "discs/${disc.game}/${disc.name}"
-            def ogg = new File(disc.dir, "${disc.name}.ogg")
-            def png = new File(disc.dir, "${disc.name}.png")
-            if (!ogg.exists()) throw new GradleException("${where}.ogg manquant")
-            if (!png.exists()) throw new GradleException("${where}.png manquant")
-            if (!disc.data.ingredient) throw new GradleException("${where}.json : \"ingredient\" manquant")
-            if (!disc.data.title?.en_us) throw new GradleException("${where}.json : titre \"en_us\" manquant")
+            def ogg = new File(disc.dir, 'musique.ogg')
+            def png = new File(disc.dir, 'texture.png')
+            if (!ogg.exists()) throw new GradleException("${where}/musique.ogg manquant : lance tools/convertir-mono.ps1 si tu as une source")
+            if (!png.exists()) throw new GradleException("${where}/texture.png manquant")
+            if (!disc.data.ingredient) throw new GradleException("${where}/disque.json : \"ingredient\" manquant")
+            if (!disc.data.title?.en_us) throw new GradleException("${where}/disque.json : titre \"en_us\" manquant")
             def audio = readOgg(ogg)
             // Seul un son mono baisse avec la distance : en stéréo, on l'entendrait partout.
-            if (audio.channels != 1) throw new GradleException("${where}.ogg est en stéréo : lance tools/convertir-mono.ps1")
+            if (audio.channels != 1) throw new GradleException("${where}/musique.ogg est en stéréo : lance tools/convertir-mono.ps1")
             int comparator = disc.data.comparator_output ?: (i % 15 + 1)
 
-            project.copy { from ogg; into new File(res, 'assets/pokemon_disc/sounds/records') }
-            project.copy { from png; into new File(res, 'assets/pokemon_disc/textures/item') }
+            project.copy { from ogg; into new File(res, 'assets/pokemon_disc/sounds/records'); rename { "${disc.name}.ogg" } }
+            project.copy { from png; into new File(res, 'assets/pokemon_disc/textures/item'); rename { "${disc.name}.png" } }
             write(new File(res, "assets/pokemon_disc/models/item/${disc.name}.json"),
                     [parent: 'minecraft:item/template_music_disc', textures: [layer0: "pokemon_disc:item/${disc.name}"]])
             sounds["music_disc.${disc.name}"] = [sounds: [[name: "pokemon_disc:records/${disc.name}", stream: true]]]
@@ -125,7 +130,7 @@ def generateDiscs = tasks.register('generateDiscs') {
 
 import java.util.List;
 
-/** Généré par gradle/discs.gradle depuis discs/<jeu>/ : ne pas modifier à la main. */
+/** Généré par gradle/discs.gradle depuis discs/<jeu>/<disque>/ : ne pas modifier à la main. */
 final class DiscList {
     static final List<String> DISCS = List.of(
 ${discs.collect { "            \"${it.name}\"" }.join(',\n')}

@@ -18,13 +18,13 @@ import net.minecraft.world.item.Rarity;
  *     <li>chanson {@code pokemon_disc:<nom>} (data/pokemon_disc/jukebox_song/&lt;nom&gt;.json),
  *         décrite par la clé de traduction {@code jukebox_song.pokemon_disc.<nom>}.</li>
  * </ul>
- * Ressources et liste sont générées au build depuis discs/&lt;jeu&gt;/ ; les deux loaders n'ont
+ * Ressources et liste sont générées au build depuis discs/&lt;jeu&gt;/&lt;disque&gt;/ ; les deux loaders n'ont
  * plus qu'à enregistrer les sons puis les items à partir de cette liste.
  */
 public final class PokemonDiscs {
     public static final String MODID = "pokemon_disc";
 
-    /** Rangés par jeu puis par nom ; générés depuis discs/<jeu>/ (voir gradle/discs.gradle). */
+    /** Rangés par jeu puis par nom ; générés depuis discs/<jeu>/<disque>/ (voir gradle/discs.gradle). */
     public static final List<String> DISCS = DiscList.DISCS;
 
     private PokemonDiscs() {
