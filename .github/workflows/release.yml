@@ -1,5 +1,5 @@
-# Builds a GitHub release once, then publishes the Fabric and NeoForge jars to Modrinth and
-# CurseForge and attaches them to the release.
+# Builds a GitHub release once, then publishes the Fabric and NeoForge jars to Modrinth (and
+# CurseForge, paused for now) and attaches them to the release.
 #
 # Triggered by publishing a release on GitHub: its tag names the version, its body becomes the
 # changelog, and the pre-release checkbox picks between a stable and a beta release.
@@ -171,7 +171,9 @@ jobs:
           echo "description updated from MODRINTH.md"
 
   # CurseForge has no API for the project description, so only the files go out from here.
+  # Paused for now: remove the `if` and set curseforge_id in gradle.properties to publish there.
   curseforge:
+    if: false
     needs: build
     runs-on: ubuntu-24.04
     steps:

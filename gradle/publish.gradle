@@ -43,7 +43,8 @@ publishMods {
         }
     }
 
-    curseforge {
+    // CurseForge en pause tant que curseforge_id est vide dans gradle.properties.
+    if (providers.gradleProperty('curseforge_id').getOrElse('')) curseforge {
         accessToken = providers.environmentVariable('CURSEFORGE_TOKEN').orElse('dry-run')
         projectId = providers.gradleProperty('curseforge_id')
         minecraftVersions.add(providers.gradleProperty('minecraft_version').get())
