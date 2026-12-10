@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Battle! Red & Blue",
+    "fr_fr": "Combat contre Red et Blue"
+  },
+  "ingredient": "minecraft:lapis_lazuli",
+  "comparator_output": 15
+}

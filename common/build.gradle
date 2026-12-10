@@ -6,3 +6,6 @@ plugins {
 neoForge {
     neoFormVersion = project.neoform_version
 }
+
+// Disques : discs/<jeu>/ -> ressources et liste générées (voir gradle/discs.gradle)
+apply from: rootProject.file('gradle/discs.gradle')

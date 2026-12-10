@@ -24,11 +24,18 @@ def check_common(jar, names):
     for disc in discs:
         jar.getinfo(f"assets/{MOD_ID}/models/item/{disc}.json")
         jar.getinfo(f"assets/{MOD_ID}/textures/item/{disc}.png")
-        jar.getinfo(f"assets/{MOD_ID}/sounds/records/{disc}.ogg")
+        ogg = jar.read(f"assets/{MOD_ID}/sounds/records/{disc}.ogg")
+        header = ogg.find(b"\x01vorbis")
+        # A stereo track is heard at full volume everywhere: only mono sounds fade with distance.
+        if header < 0 or ogg[header + 11] != 1:
+            raise ValueError(f"{disc}.ogg is not mono")
         song = json.loads(jar.read(f"data/{MOD_ID}/jukebox_song/{disc}.json"))
-        sound = song["sound_event"]["sound_id"].split(":", 1)[1]
+        sound = song["sound_event"].split(":", 1)[1]
         if sound not in sounds:
             raise ValueError(f"{disc}: sound {sound} missing from sounds.json")
+    tagged = json.loads(jar.read("data/c/tags/item/music_discs.json"))["values"]
+    if sorted(tagged) != [f"{MOD_ID}:{d}" for d in discs]:
+        raise ValueError("c:music_discs does not list exactly the mod's discs")
     return discs
 
 

@@ -83,27 +83,27 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 
 | 🎵 Disc | 🔑 Central Ingredient | 🎨 Theme |
 |---|---|---|
-| **Elsa Mina Battle** | `minecraft:packed_ice` | ❄️ Electric / Fairy |
-| **Red's Theme** | `minecraft:red_dye` | 🔴 Legendary |
-| **Timo's Battle** | `minecraft:white_dye` | ⚪ Battle |
-| **Volo, The Seeker** | `minecraft:amethyst_shard` | 💜 Arceus / Hisui |
-| **Cynthia Theme** | `minecraft:diamond` | 💎 Sinnoh Champion |
-| **Corvault Battle** | `minecraft:echo_shard` | 🩵 Dragon |
-| **Diantha's Challenge** | `minecraft:purple_dye` | 🌸 Kalos Champion |
-| **DJM Dialga Final Theme** | `minecraft:clock` | 🕐 Time Legendary |
-| **Final Boss (EV)** | `minecraft:nether_star` | ⭐ Final Boss |
-| **Gladion's Battle** | `minecraft:black_dye` | ⚫ Alola Rival |
-| **Guzma's Battle** | `minecraft:spider_eye` | 🕷️ Team Skull |
-| **Gym Battle (SL)** | `minecraft:blaze_powder` | 🔥 Scarlet/Violet Gym |
-| **Gym Battle (EB)** | `minecraft:gold_ingot` | 🟡 Sword/Shield Gym |
-| **Iris The Champion** | `minecraft:dragon_breath` | 🐉 Unova Champion |
-| **Jasmine's Battle** | `minecraft:pink_dye` | ⚙️ Steel |
-| **Penny's Battle** | `minecraft:emerald` | 💚 Team Star |
-| **Red & Blue's Theme** | `minecraft:lapis_lazuli` | 🔵 Legendary Rivals |
-| **Team Star Battle** | `minecraft:coal` | ⭐ Team Star |
-| **Ultra Necrozma** | `minecraft:glowstone_dust` | ✨ Ultra Space |
-| **Travis's Battle** | `minecraft:honeycomb` | 🍯 Battle |
-| **Zacian Illusion** | `minecraft:prismarine_crystals` | 🧊 Fairy |
+| **SM - Battle! Lusamine** | `minecraft:packed_ice` | ❄️ Electric / Fairy |
+| **Battle! Red** | `minecraft:red_dye` | 🔴 Legendary |
+| **ORAS - Battle! Wally** | `minecraft:white_dye` | ⚪ Battle |
+| **PLA - Battle! Volo** | `minecraft:amethyst_shard` | 💜 Arceus / Hisui |
+| **DP - Battle! Cynthia** | `minecraft:diamond` | 💎 Sinnoh Champion |
+| **ZA - Battle! Corbeau** | `minecraft:echo_shard` | 🩵 Dragon |
+| **XY - Battle! Diantha** | `minecraft:purple_dye` | 🌸 Kalos Champion |
+| **PMD - Dialga's Fight to the Finish!** | `minecraft:clock` | 🕐 Time Legendary |
+| **SV - Final Boss** | `minecraft:nether_star` | ⭐ Final Boss |
+| **SM - Battle! Gladion** | `minecraft:black_dye` | ⚫ Alola Rival |
+| **SM - Battle! Guzma** | `minecraft:spider_eye` | 🕷️ Team Skull |
+| **SM - League Battle** | `minecraft:blaze_powder` | 🔥 Alola Pokémon League |
+| **SwSh - Battle! Gym Leader** | `minecraft:gold_ingot` | 🟡 Sword/Shield Gym |
+| **B2W2 - Battle! Iris** | `minecraft:dragon_breath` | 🐉 Unova Champion |
+| **ZA - Battle! Jacinthe** | `minecraft:pink_dye` | ⚙️ Steel |
+| **SV - Battle! Penny** | `minecraft:emerald` | 💚 Team Star |
+| **SM - Battle! Red & Blue** | `minecraft:lapis_lazuli` | 🔵 Legendary Rivals |
+| **SV - Battle! Team Star** | `minecraft:coal` | ⭐ Team Star |
+| **USUM - Battle! Ultra Necrozma** | `minecraft:glowstone_dust` | ✨ Ultra Space |
+| **SwSh - Battle! Bede** | `minecraft:honeycomb` | 🍯 Battle |
+| **SwSh - Zacian Illusion** | `minecraft:prismarine_crystals` | 🧊 Fairy |
 
 ---
 
@@ -114,27 +114,27 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 
 | # | English Name | French Name | Item ID |
 |---|---|---|---|
-| 1 | Elsa Mina Battle | Elsa Mina Battle | `pokemon_disc:elsa_mina_battle` |
-| 2 | Red's Theme | Thème de Rouge | `pokemon_disc:red_battle` |
-| 3 | Timo's Battle | Combat de Timo | `pokemon_disc:timmy_battle` |
-| 4 | Volo, The Seeker | Volo, le Chercheur | `pokemon_disc:volo_battle` |
-| 5 | Cynthia Theme | Thème de Cynthia | `pokemon_disc:cynthia_battle` |
-| 6 | Corvault Battle | Corvault en Bataille | `pokemon_disc:corvault_battle` |
-| 7 | Diantha's Challenge | Le Défi de Dianthéa | `pokemon_disc:dianthea_battle` |
-| 8 | DJM Dialga Final Theme | DJM Dialga Thème Final | `pokemon_disc:djm_dialga_final_theme` |
-| 9 | Final Boss (EV) | Boss Final (EV) | `pokemon_disc:final_boss_ev` |
-| 10 | Gladion's Battle | Combat de Gladio | `pokemon_disc:gladio_battle` |
-| 11 | Guzma's Battle | Combat de Guzma | `pokemon_disc:guzma_battle` |
-| 12 | Gym Battle (SL) | Combat d'Arène (SL) | `pokemon_disc:gym_battle_sl` |
-| 13 | Gym Battle (EB) | Combat d'Arène (EB) | `pokemon_disc:gym_battle_eb` |
-| 14 | Iris The Champion | Iris, la Championne | `pokemon_disc:iris_battle` |
-| 15 | Jasmine's Battle | Combat de Jacinthe | `pokemon_disc:jacinthe_battle` |
-| 16 | Penny's Battle | Combat de Penny | `pokemon_disc:penny_battle` |
-| 17 | Red & Blue's Theme | Thème Rouge & Bleu | `pokemon_disc:red_blue_battle` |
-| 18 | Team Star Battle | Combat Team Star | `pokemon_disc:teamstar_battle` |
-| 19 | Ultra Necrozma | Ultra-Necrozma | `pokemon_disc:ultranecrozma_battle` |
-| 20 | Travis's Battle | Combat de Travis | `pokemon_disc:travis_battle` |
-| 21 | Zacian Illusion | L'Illusion de Zacian | `pokemon_disc:zacian_illusion` |
+| 1 | SM - Battle! Lusamine | SL - Combat contre Elsa-Mina | `pokemon_disc:elsa_mina_battle` |
+| 2 | Battle! Red | Combat contre Red | `pokemon_disc:red_battle` |
+| 3 | ORAS - Battle! Wally | ROSA - Combat contre Timmy | `pokemon_disc:timmy_battle` |
+| 4 | PLA - Battle! Volo | LPA - Combat contre Percupio | `pokemon_disc:volo_battle` |
+| 5 | DP - Battle! Cynthia | DP - Combat contre Cynthia | `pokemon_disc:cynthia_battle` |
+| 6 | ZA - Battle! Corbeau | ZA - Combat contre Corvault | `pokemon_disc:corvault_battle` |
+| 7 | XY - Battle! Diantha | XY - Combat contre Dianthéa | `pokemon_disc:dianthea_battle` |
+| 8 | PMD - Dialga's Fight to the Finish! | PDM - Combat final contre Dialga | `pokemon_disc:djm_dialga_final_theme` |
+| 9 | SV - Final Boss | EV - Boss final | `pokemon_disc:final_boss_ev` |
+| 10 | SM - Battle! Gladion | SL - Combat contre Gladio | `pokemon_disc:gladio_battle` |
+| 11 | SM - Battle! Guzma | SL - Combat contre Guzma | `pokemon_disc:guzma_battle` |
+| 12 | SM - League Battle | SL - Combat de Ligue | `pokemon_disc:gym_battle_sl` |
+| 13 | SwSh - Battle! Gym Leader | EB - Combat contre un Champion d'Arène | `pokemon_disc:gym_battle_eb` |
+| 14 | B2W2 - Battle! Iris | N2B2 - Combat contre Iris | `pokemon_disc:iris_battle` |
+| 15 | ZA - Battle! Jacinthe | ZA - Combat contre Violine | `pokemon_disc:jacinthe_battle` |
+| 16 | SV - Battle! Penny | EV - Combat contre Pania | `pokemon_disc:penny_battle` |
+| 17 | SM - Battle! Red & Blue | SL - Combat contre Red et Blue | `pokemon_disc:red_blue_battle` |
+| 18 | SV - Battle! Team Star | EV - Combat contre la Team Star | `pokemon_disc:teamstar_battle` |
+| 19 | USUM - Battle! Ultra Necrozma | USUL - Combat contre Ultra-Necrozma | `pokemon_disc:ultranecrozma_battle` |
+| 20 | SwSh - Battle! Bede | EB - Combat contre Travis | `pokemon_disc:travis_battle` |
+| 21 | SwSh - Zacian Illusion | EB - Illusion de Zacian | `pokemon_disc:zacian_illusion` |
 
 </details>
 
@@ -144,24 +144,42 @@ In creative mode, the discs are in the **Tools & Utilities** tab. You can also g
 
 ```
 Pokemon-Music-Discs/
-├── common/                     # Code and resources shared by both loaders
-│   └── src/main/
-│       ├── java/.../PokemonDiscs.java          # Disc list + item properties
-│       └── resources/
-│           ├── assets/pokemon_disc/
-│           │   ├── lang/                       # en_us.json, fr_fr.json
-│           │   ├── models/item/                # 21 models
-│           │   ├── textures/item/              # 21 textures PNG
-│           │   ├── sounds.json
-│           │   └── sounds/records/             # 21 .ogg files
-│           └── data/pokemon_disc/
-│               ├── jukebox_song/               # 21 songs (real track lengths)
-│               └── recipe/                     # 21 recipes
-├── fabric/                     # Item registration via Fabric API
-├── neoforge/                   # Item registration via DeferredRegister
+├── discs/                      # The discs, sorted by game
+│   ├── sl/
+│   │   ├── jeu.json            # Game prefix: { "en_us": "SM", "fr_fr": "SL" }
+│   │   ├── gladio_battle.json  # Title, crafting ingredient
+│   │   ├── gladio_battle.ogg   # Mono track
+│   │   └── gladio_battle.png   # 16×16 texture
+│   ├── ev/ …
+│   └── autres/                 # Discs without a game (empty prefix)
+├── common/                     # Code shared by both loaders
+├── fabric/                     # Registration via Fabric API
+├── neoforge/                   # Registration via DeferredRegister
+├── gradle/discs.gradle         # Generates items, sounds, recipes, translations… from discs/
 ├── gradle/publish.gradle       # Modrinth / CurseForge publishing
-└── .github/                    # Workflows build & release
+├── tools/convertir-mono.ps1    # Audio conversion (mp3, wav, flac… → mono .ogg)
+└── .github/                    # Build & release workflows
 ```
+
+### ➕ Adding a disc
+
+1. Drop three files in its game's folder, for example `discs/ev/`:
+   - `my_disc.ogg`: the track, **in mono**
+   - `my_disc.png`: the 16×16 texture
+   - `my_disc.json`:
+     ```json
+     {
+       "title": { "en_us": "Battle! Nemona", "fr_fr": "Combat contre Menzi" },
+       "ingredient": "minecraft:diamond"
+     }
+     ```
+2. Build: `./gradlew build`
+
+Everything else is generated: the `pokemon_disc:my_disc` item, the sound, the jukebox song (length read from the .ogg), the recipe (8 paper + the ingredient), the translations and the `c:music_discs` tag. The displayed title automatically gets the game prefix in each language: "SV - Battle! Nemona", "EV - Combat contre Menzi".
+
+- **New game**: create `discs/<game>/jeu.json` with its abbreviation in each language.
+- **Comparator signal**: optional, add `"comparator_output": 1` to 15 to the disc's .json.
+- **Track in another format**: put it in `tools/sources/<game>/my_disc.mp3` (or wav, flac…) and run `.\tools\convertir-mono.ps1`. The build rejects stereo tracks, which would be heard everywhere in the world.
 
 ---
 

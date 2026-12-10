@@ -1,0 +1,164 @@
+// Génère tout ce dont un disque a besoin à partir du dossier discs/, rangé par jeu :
+//
+//   discs/<jeu>/jeu.json        préfixe du jeu par langue : { "en_us": "SM", "fr_fr": "SL" }
+//   discs/<jeu>/<disque>.json   { "title": { "en_us": "...", "fr_fr": "..." },
+//                                 "ingredient": "minecraft:diamond",
+//                                 "comparator_output": 5 }   (facultatif, 1 à 15)
+//   discs/<jeu>/<disque>.ogg    la piste, en mono (tools/convertir-mono.ps1)
+//   discs/<jeu>/<disque>.png    la texture 16x16
+//
+// Ajouter un disque = déposer ces trois fichiers dans le dossier de son jeu, rien d'autre.
+// Le titre affiché devient « <préfixe> - <titre> », comme « C418 - 13 » pour les disques vanilla.
+// Sont générés : la liste des disques pour le code (DiscList), l'item, son modèle et sa texture,
+// le son et sounds.json, le jukebox_song (durée lue dans le .ogg), la recette, les traductions et
+// le tag c:music_discs.
+
+import groovy.json.JsonGenerator
+import groovy.json.JsonSlurper
+
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+
+def discsDir = rootProject.file('discs')
+def resourcesOut = layout.buildDirectory.dir('generated/discs/resources')
+def javaOut = layout.buildDirectory.dir('generated/discs/java')
+
+def generateDiscs = tasks.register('generateDiscs') {
+    group = 'build'
+    description = 'Génère les ressources et la liste des disques depuis discs/<jeu>/.'
+    inputs.dir(discsDir)
+    outputs.dir(resourcesOut)
+    outputs.dir(javaOut)
+
+    doLast {
+        def json = new JsonGenerator.Options().disableUnicodeEscaping().build()
+        def slurper = new JsonSlurper()
+        def write = { File file, Object content ->
+            file.parentFile.mkdirs()
+            file.setText(groovy.json.JsonOutput.prettyPrint(json.toJson(content)) + '\n', 'UTF-8')
+        }
+        def res = resourcesOut.get().asFile
+        def java = javaOut.get().asFile
+        project.delete(res, java)
+
+        // Durée et nombre de canaux lus directement dans l'en-tête Vorbis et la dernière page Ogg.
+        def readOgg = { File ogg ->
+            byte[] bytes = ogg.bytes
+            def ident = indexOf(bytes, ([1] + 'vorbis'.bytes.toList()) as byte[], 0)
+            if (ident < 0) throw new GradleException("${ogg.name} n'est pas un fichier Ogg Vorbis")
+            int channels = bytes[ident + 11] & 0xFF
+            long rate = ByteBuffer.wrap(bytes, ident + 12, 4).order(ByteOrder.LITTLE_ENDIAN).getInt() & 0xFFFFFFFFL
+            int last = lastIndexOf(bytes, 'OggS'.bytes)
+            long samples = ByteBuffer.wrap(bytes, last + 6, 8).order(ByteOrder.LITTLE_ENDIAN).getLong()
+            [channels: channels, seconds: (int) Math.ceil(samples / (double) rate)]
+        }
+
+        def discs = []          // [name, game, file] dans l'ordre : jeu puis disque
+        def languages = new TreeSet<String>()
+        def prefixes = [:]      // jeu -> [langue: préfixe]
+
+        discsDir.listFiles().findAll { it.directory }.sort { it.name }.each { gameDir ->
+            def gameFile = new File(gameDir, 'jeu.json')
+            if (!gameFile.exists()) throw new GradleException("discs/${gameDir.name}/jeu.json manquant (préfixe du jeu par langue)")
+            prefixes[gameDir.name] = slurper.parse(gameFile, 'UTF-8')
+            languages.addAll(prefixes[gameDir.name].keySet())
+            gameDir.listFiles().findAll { it.name.endsWith('.json') && it.name != 'jeu.json' }.sort { it.name }.each { file ->
+                discs << [name: file.name - '.json', game: gameDir.name, dir: gameDir, data: slurper.parse(file, 'UTF-8')]
+            }
+        }
+
+        def duplicates = discs.countBy { it.name }.findAll { it.value > 1 }.keySet()
+        if (duplicates) throw new GradleException("Disques présents dans plusieurs jeux : ${duplicates.join(', ')}")
+        discs.each { disc ->
+            if (!(disc.name ==~ /[a-z0-9_]+/)) throw new GradleException("${disc.name} : nom invalide (a-z, 0-9 et _ uniquement)")
+            languages.addAll(disc.data.title.keySet())
+        }
+
+        def lang = languages.collectEntries { [(it): new TreeMap<String, String>()] }
+        def sounds = new LinkedHashMap()
+        discs.eachWithIndex { disc, i ->
+            def where = "discs/${disc.game}/${disc.name}"
+            def ogg = new File(disc.dir, "${disc.name}.ogg")
+            def png = new File(disc.dir, "${disc.name}.png")
+            if (!ogg.exists()) throw new GradleException("${where}.ogg manquant")
+            if (!png.exists()) throw new GradleException("${where}.png manquant")
+            if (!disc.data.ingredient) throw new GradleException("${where}.json : \"ingredient\" manquant")
+            if (!disc.data.title?.en_us) throw new GradleException("${where}.json : titre \"en_us\" manquant")
+            def audio = readOgg(ogg)
+            // Seul un son mono baisse avec la distance : en stéréo, on l'entendrait partout.
+            if (audio.channels != 1) throw new GradleException("${where}.ogg est en stéréo : lance tools/convertir-mono.ps1")
+            int comparator = disc.data.comparator_output ?: (i % 15 + 1)
+
+            project.copy { from ogg; into new File(res, 'assets/pokemon_disc/sounds/records') }
+            project.copy { from png; into new File(res, 'assets/pokemon_disc/textures/item') }
+            write(new File(res, "assets/pokemon_disc/models/item/${disc.name}.json"),
+                    [parent: 'minecraft:item/template_music_disc', textures: [layer0: "pokemon_disc:item/${disc.name}"]])
+            sounds["music_disc.${disc.name}"] = [sounds: [[name: "pokemon_disc:records/${disc.name}", stream: true]]]
+            write(new File(res, "data/pokemon_disc/jukebox_song/${disc.name}.json"), [
+                    sound_event      : "pokemon_disc:music_disc.${disc.name}",
+                    description      : [translate: "jukebox_song.pokemon_disc.${disc.name}"],
+                    length_in_seconds: audio.seconds,
+                    comparator_output: comparator])
+            write(new File(res, "data/pokemon_disc/recipe/${disc.name}.json"), [
+                    type       : 'minecraft:crafting_shapeless',
+                    category   : 'misc',
+                    ingredients: ([[item: 'minecraft:paper']] * 8) + [[item: disc.data.ingredient]],
+                    result     : [id: "pokemon_disc:${disc.name}", count: 1]])
+
+            languages.each { language ->
+                def title = disc.data.title[language] ?: disc.data.title.en_us
+                def prefix = prefixes[disc.game][language] ?: prefixes[disc.game].en_us ?: ''
+                lang[language]["jukebox_song.pokemon_disc.${disc.name}".toString()] = prefix ? "${prefix} - ${title}".toString() : title
+            }
+        }
+        def itemName = [en_us: 'Music Disc', fr_fr: 'Disque de musique']
+        languages.each { language ->
+            discs.each { lang[language]["item.pokemon_disc.${it.name}".toString()] = itemName[language] ?: itemName.en_us }
+            write(new File(res, "assets/pokemon_disc/lang/${language}.json"), lang[language])
+        }
+        write(new File(res, 'assets/pokemon_disc/sounds.json'), sounds)
+        write(new File(res, 'data/c/tags/item/music_discs.json'), [values: discs.collect { "pokemon_disc:${it.name}" }])
+
+        def javaFile = new File(java, 'fr/matheo/pokemondisc/DiscList.java')
+        javaFile.parentFile.mkdirs()
+        javaFile.setText("""package fr.matheo.pokemondisc;
+
+import java.util.List;
+
+/** Généré par gradle/discs.gradle depuis discs/<jeu>/ : ne pas modifier à la main. */
+final class DiscList {
+    static final List<String> DISCS = List.of(
+${discs.collect { "            \"${it.name}\"" }.join(',\n')}
+    );
+
+    private DiscList() {
+    }
+}
+""", 'UTF-8')
+        logger.lifecycle("${discs.size()} disques générés depuis ${discs*.game.unique().size()} jeux")
+    }
+}
+
+static boolean matchesAt(byte[] data, byte[] pattern, int at) {
+    for (int j = 0; j < pattern.length; j++) {
+        if (data[at + j] != pattern[j]) return false
+    }
+    return true
+}
+
+static int indexOf(byte[] data, byte[] pattern, int from) {
+    for (int i = from; i <= data.length - pattern.length; i++) {
+        if (matchesAt(data, pattern, i)) return i
+    }
+    return -1
+}
+
+static int lastIndexOf(byte[] data, byte[] pattern) {
+    for (int i = data.length - pattern.length; i >= 0; i--) {
+        if (matchesAt(data, pattern, i)) return i
+    }
+    return -1
+}
+
+sourceSets.main.resources.srcDir(files(resourcesOut).builtBy(generateDiscs))
+sourceSets.main.java.srcDir(files(javaOut).builtBy(generateDiscs))

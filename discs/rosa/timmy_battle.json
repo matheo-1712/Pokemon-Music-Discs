@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Battle! Wally",
+    "fr_fr": "Combat contre Timmy"
+  },
+  "ingredient": "minecraft:white_dye",
+  "comparator_output": 2
+}

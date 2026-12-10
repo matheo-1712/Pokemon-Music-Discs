@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Battle! Corbeau",
+    "fr_fr": "Combat contre Corvault"
+  },
+  "ingredient": "minecraft:echo_shard",
+  "comparator_output": 1
+}
