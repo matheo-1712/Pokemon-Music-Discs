@@ -1,0 +1,163 @@
+Pokémon Music Discs is an open source Minecraft mod which adds 23 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
+
+## Features
+
+- **23 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
+- **Just like vanilla discs**: they play in a jukebox, show their title, power a comparator and fade out as you walk away
+- **Craftable in survival** with paper, the game's item and an ingredient of their own
+- Translated into **English** and **French**, with the official character names
+- Works on its own or with **Cobblemon**
+
+## Requirements
+
+- Minecraft 1.21.1
+- Either:
+  - Fabric Loader 0.16.14+ and [Fabric API](https://modrinth.com/mod/fabric-api)
+  - NeoForge 21.1+
+
+The mod goes **on the server and on every player**: items and recipes live on the server, textures and music on the client.
+
+## Installation
+
+Download the latest version for your loader and drop the `.jar` into your `mods` folder.
+
+## Crafting
+
+Each disc is crafted with **7 Paper + its game's item + its ingredient**, in any order in a crafting table.
+
+In creative mode, the discs are in the **Tools & Utilities** tab, right after the vanilla discs.
+
+## Discs
+
+<details>
+<summary><b>Diamond and Pearl (DP)</b> — 3 discs, game item: Light Blue Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Cynthia | Diamond |
+| Eterna Forest | Oak Sapling |
+| Trainer Battle | Iron Ingot |
+
+</details>
+
+<details>
+<summary><b>Mystery Dungeon: Explorers of Sky (PMD)</b> — 1 disc, game item: Cyan Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Dialga's Fight to the Finish! | Clock |
+
+</details>
+
+<details>
+<summary><b>Black 2 and White 2 (B2W2)</b> — 1 disc, game item: Black Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Iris | Dragon's Breath |
+
+</details>
+
+<details>
+<summary><b>X and Y (XY)</b> — 1 disc, game item: Blue Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Diantha | Purple Dye |
+
+</details>
+
+<details>
+<summary><b>Omega Ruby and Alpha Sapphire (ORAS)</b> — 1 disc, game item: Green Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Wally | White Dye |
+
+</details>
+
+<details>
+<summary><b>Sun and Moon (SM)</b> — 5 discs, game item: Orange Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Lusamine | Packed Ice |
+| Battle! Gladion | Black Dye |
+| Battle! Guzma | Spider Eye |
+| League Battle | Blaze Powder |
+| Battle! Red & Blue | Lapis Lazuli |
+
+</details>
+
+<details>
+<summary><b>Ultra Sun and Ultra Moon (USUM)</b> — 1 disc, game item: Purple Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Ultra Necrozma | Glowstone Dust |
+
+</details>
+
+<details>
+<summary><b>Sword and Shield (SwSh)</b> — 3 discs, game item: Light Gray Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Gym Leader | Gold Ingot |
+| Battle! Bede | Honeycomb |
+| Zacian Illusion | Prismarine Crystals |
+
+</details>
+
+<details>
+<summary><b>Legends: Arceus (PLA)</b> — 1 disc, game item: White Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Volo | Amethyst Shard |
+
+</details>
+
+<details>
+<summary><b>Scarlet and Violet (SV)</b> — 3 discs, game item: Red Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Final Boss | Nether Star |
+| Battle! Penny | Emerald |
+| Battle! Team Star | Coal |
+
+</details>
+
+<details>
+<summary><b>Legends: Z-A (ZA)</b> — 2 discs, game item: Lime Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Corbeau | Echo Shard |
+| Battle! Jacinthe | Pink Dye |
+
+</details>
+
+<details>
+<summary><b>Other</b> — 1 disc, no game item (8 Paper)</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Red | Red Dye |
+
+</details>
+
+## Adding a disc
+
+Each disc is a folder in `discs/<game>/`: its music, its texture and a small file with its title and ingredient. Everything else is generated at build time. See the [disc guide](https://github.com/matheo-1712/Pokemon-Music-Discs/blob/master/docs/DISQUES.md) (in French).
+
+Want another track? Open an [issue on GitHub](https://github.com/matheo-1712/Pokemon-Music-Discs/issues) with its name and the game it comes from.
+
+## License
+
+This project is licensed under the MIT License.
+
+## Contributors
+
+- [matheo-1712](https://github.com/matheo-1712)
