@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "pokemon_disc:item/discs/djm_dialga_final_theme"
-  }
-}

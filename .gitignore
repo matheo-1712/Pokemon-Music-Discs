@@ -1,2 +1,7 @@
 .idea
 temp
+.gradle/
+build/
+run/
+runs/
+out/

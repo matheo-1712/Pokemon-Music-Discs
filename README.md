@@ -2,9 +2,9 @@
 
 # 🎵 Pokémon Music Discs
 
-**Un datapack & resourcepack Minecraft** qui ajoute **21 disques de musique** personnalisés inspirés de l'univers Pokémon, craftables en survie.
+**Un mod Minecraft (Fabric & NeoForge)** qui ajoute **21 disques de musique** personnalisés inspirés de l'univers Pokémon, craftables en survie.
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21-green?style=for-the-badge&logo=minecraft)](https://minecraft.net)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green?style=for-the-badge&logo=minecraft)](https://minecraft.net)
 [![Cobblemon](https://img.shields.io/badge/Compatible-Cobblemon-blue?style=for-the-badge)](https://cobblemon.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
@@ -29,35 +29,24 @@
 
 ## 📦 Installation
 
+1. Installez **Fabric** (avec [Fabric API](https://modrinth.com/mod/fabric-api)) ou **NeoForge** pour Minecraft **1.21.1**
+2. Téléchargez le jar correspondant à votre loader :
+   - `pokemon-music-discs-fabric-<version>.jar`
+   - `pokemon-music-discs-neoforge-<version>.jar`
+3. Placez-le dans le dossier `mods/` de votre instance
+
 > [!IMPORTANT]
-> Ce pack remplit **deux rôles** simultanément : **resourcepack** (textures & sons) et **datapack** (recettes & fonctions). Les deux doivent être actifs pour un fonctionnement complet.
+> Le mod doit être installé **sur le serveur et sur chaque client** : les items et recettes sont côté serveur, les textures et les sons côté client.
 
-### Étape 1 — Resourcepack
+> [!NOTE]
+> Le mod remplace l'ancien datapack/resourcepack : retirez-les de vos mondes et de vos resource packs. Les anciens disques (`music_disc_13` modifiés) ne sont **pas** convertis.
 
-1. Placez le dossier `Cobblemon-RLM-music` dans :
-   ```
-   .minecraft/resourcepacks/
-   ```
-   *(ou dans le dossier `resourcepacks/` de votre profil Modrinth)*
-2. Lancez Minecraft → **Options → Resource Packs** → activez `Cobblemon-RLM-music`
-
-### Étape 2 — Datapack
-
-Un lien symbolique est déjà créé pour vous dans le monde. Si vous créez un **nouveau monde**, copiez le dossier dans :
-```
-saves/<nom_du_monde>/datapacks/
-```
-Puis en jeu :
-```
-/reload
-```
-
-### Étape 3 — Vérification
+### Compiler depuis les sources
 
 ```
-/datapack list
+./gradlew build
 ```
-Vous devriez voir : `[file/Pokemon-Music-Discs (world)]`
+Les jars sont générés dans `fabric/build/libs/` et `neoforge/build/libs/`.
 
 ---
 
@@ -68,6 +57,11 @@ Vous devriez voir : `[file/Pokemon-Music-Discs (world)]`
 1. Craftez le disque souhaité (voir la section [Crafts des disques](#️-crafts-des-disques))
 2. Faites un **clic droit** sur un **Jukebox** avec le disque
 3. La musique se lance 🎶
+
+En créatif, les disques se trouvent dans l'onglet **Outils et utilitaires**. Vous pouvez aussi les obtenir avec :
+```
+/give @p pokemon_disc:cynthia_battle
+```
 
 > [!TIP]
 > Vous pouvez interrompre la musique en faisant un **clic droit sur le Jukebox** avec la main vide.
@@ -118,29 +112,29 @@ Vous devriez voir : `[file/Pokemon-Music-Discs (world)]`
 <details>
 <summary><b>📜 Voir les 21 musiques disponibles</b></summary>
 
-| # | Nom (FR) | Nom (EN) | Sound ID |
+| # | Nom (FR) | Nom (EN) | ID de l'item |
 |---|---|---|---|
-| 1 | Elsa Mina Battle | Elsa Mina Battle | `dp_music:elsa_mina_battle` |
-| 2 | Thème de Rouge | Red's Theme | `dp_music:red_battle` |
-| 3 | Combat de Timo | Timo's Battle | `dp_music:timmy_battle` |
-| 4 | Volo, le Chercheur | Volo, The Seeker | `dp_music:volo_battle` |
-| 5 | Thème de Cynthia | Cynthia Theme | `dp_music:cynthia_battle` |
-| 6 | Corvault en Bataille | Corvault Battle | `dp_music:corvault_battle` |
-| 7 | Le Défi de Dianthéa | Diantha's Challenge | `dp_music:dianthea_battle` |
-| 8 | DJM Dialga Thème Final | DJM Dialga Final Theme | `dp_music:djm_dialga_final_theme` |
-| 9 | Boss Final (EV) | Final Boss (EV) | `dp_music:final_boss_ev` |
-| 10 | Combat de Gladio | Gladion's Battle | `dp_music:gladio_battle` |
-| 11 | Combat de Guzma | Guzma's Battle | `dp_music:guzma_battle` |
-| 12 | Combat d'Arène (SL) | Gym Battle (SL) | `dp_music:gym_battle_sl` |
-| 13 | Combat d'Arène (EB) | Gym Battle (EB) | `dp_music:gym_battle_eb` |
-| 14 | Iris, la Championne | Iris The Champion | `dp_music:iris_battle` |
-| 15 | Combat de Jacinthe | Jasmine's Battle | `dp_music:jacinthe_battle` |
-| 16 | Combat de Penny | Penny's Battle | `dp_music:penny_battle` |
-| 17 | Thème Rouge & Bleu | Red & Blue's Theme | `dp_music:red_blue_battle` |
-| 18 | Combat Team Star | Team Star Battle | `dp_music:teamstar_battle` |
-| 19 | Ultra-Necrozma | Ultra Necrozma | `dp_music:ultranecrozma_battle` |
-| 20 | Combat de Travis | Travis's Battle | `dp_music:travis_battle` |
-| 21 | L'Illusion de Zacian | Zacian Illusion | `dp_music:zacian_illusion` |
+| 1 | Elsa Mina Battle | Elsa Mina Battle | `pokemon_disc:elsa_mina_battle` |
+| 2 | Thème de Rouge | Red's Theme | `pokemon_disc:red_battle` |
+| 3 | Combat de Timo | Timo's Battle | `pokemon_disc:timmy_battle` |
+| 4 | Volo, le Chercheur | Volo, The Seeker | `pokemon_disc:volo_battle` |
+| 5 | Thème de Cynthia | Cynthia Theme | `pokemon_disc:cynthia_battle` |
+| 6 | Corvault en Bataille | Corvault Battle | `pokemon_disc:corvault_battle` |
+| 7 | Le Défi de Dianthéa | Diantha's Challenge | `pokemon_disc:dianthea_battle` |
+| 8 | DJM Dialga Thème Final | DJM Dialga Final Theme | `pokemon_disc:djm_dialga_final_theme` |
+| 9 | Boss Final (EV) | Final Boss (EV) | `pokemon_disc:final_boss_ev` |
+| 10 | Combat de Gladio | Gladion's Battle | `pokemon_disc:gladio_battle` |
+| 11 | Combat de Guzma | Guzma's Battle | `pokemon_disc:guzma_battle` |
+| 12 | Combat d'Arène (SL) | Gym Battle (SL) | `pokemon_disc:gym_battle_sl` |
+| 13 | Combat d'Arène (EB) | Gym Battle (EB) | `pokemon_disc:gym_battle_eb` |
+| 14 | Iris, la Championne | Iris The Champion | `pokemon_disc:iris_battle` |
+| 15 | Combat de Jacinthe | Jasmine's Battle | `pokemon_disc:jacinthe_battle` |
+| 16 | Combat de Penny | Penny's Battle | `pokemon_disc:penny_battle` |
+| 17 | Thème Rouge & Bleu | Red & Blue's Theme | `pokemon_disc:red_blue_battle` |
+| 18 | Combat Team Star | Team Star Battle | `pokemon_disc:teamstar_battle` |
+| 19 | Ultra-Necrozma | Ultra Necrozma | `pokemon_disc:ultranecrozma_battle` |
+| 20 | Combat de Travis | Travis's Battle | `pokemon_disc:travis_battle` |
+| 21 | L'Illusion de Zacian | Zacian Illusion | `pokemon_disc:zacian_illusion` |
 
 </details>
 
@@ -149,30 +143,24 @@ Vous devriez voir : `[file/Pokemon-Music-Discs (world)]`
 ## 🗂️ Structure du projet
 
 ```
-Cobblemon-RLM-music/
-│
-├── 📄 pack.mcmeta                    # Métadonnées du pack (format 48)
-│
-├── 📁 assets/                        # Resourcepack
-│   ├── 📁 minecraft/models/item/
-│   │   └── music_disc_13.json        # Overrides custom_model_data → modèles
-│   ├── 📁 pokemon_disc/
-│   │   ├── 📁 lang/
-│   │   │   ├── en_us.json            # Traductions anglaises
-│   │   │   └── fr_fr.json            # Traductions françaises
-│   │   ├── 📁 models/item/discs/     # 21 modèles JSON
-│   │   └── 📁 textures/item/discs/   # 21 textures PNG (16×16)
-│   └── 📁 rp_music/
-│       ├── sounds.json               # Déclaration des événements sonores
-│       └── 📁 sounds/records/        # Fichiers audio .ogg
-│
-└── 📁 data/                          # Datapack
-    ├── 📁 dp_music/
-    │   ├── 📁 functions/
-    │   │   └── give_disc.mcfunction  # /function dp_music:give_disc
-    │   └── 📁 jukebox_song/          # 22 définitions de chansons
-    └── 📁 pokemon_disc/
-        └── 📁 recipe/                # 21 recettes + 1 craft crâne
+Pokemon-Music-Discs/
+├── common/                     # Code et ressources partagés par les deux loaders
+│   └── src/main/
+│       ├── java/.../PokemonDiscs.java          # Liste des disques + propriétés d'item
+│       └── resources/
+│           ├── assets/pokemon_disc/
+│           │   ├── lang/                       # en_us.json, fr_fr.json
+│           │   ├── models/item/                # 21 modèles
+│           │   ├── textures/item/              # 21 textures PNG
+│           │   ├── sounds.json
+│           │   └── sounds/records/             # 21 fichiers .ogg
+│           └── data/pokemon_disc/
+│               ├── jukebox_song/               # 21 chansons (durée réelle des pistes)
+│               └── recipe/                     # 21 recettes
+├── fabric/                     # Enregistrement des items via Fabric API
+├── neoforge/                   # Enregistrement des items via DeferredRegister
+├── gradle/publish.gradle       # Publication Modrinth / CurseForge
+└── .github/                    # Workflows build & release
 ```
 
 ---
@@ -181,50 +169,28 @@ Cobblemon-RLM-music/
 
 | Critère | Valeur |
 |---|---|
-| **Version Minecraft** | `1.21` |
-| **Loader** | Vanilla / Forge / Fabric / NeoForge |
+| **Version Minecraft** | `1.21.1` |
+| **Loader** | Fabric (+ Fabric API) / NeoForge |
+| **Java** | 21 |
 
 ---
 
 ## ❓ Dépannage
 
 <details>
-<summary><b>🔧 Les crafts ne fonctionnent pas</b></summary>
-
-1. Vérifiez que le pack est bien dans `saves/<monde>/datapacks/`
-2. Exécutez `/reload` en jeu
-3. Vérifiez avec `/datapack list` que `[file/Pokemon-Music-Discs (world)]` apparaît
-4. Consultez les logs : `logs/latest.log`
-
-</details>
-
-<details>
 <summary><b>🔇 La musique ne se lance pas</b></summary>
 
-1. Vérifiez que le resourcepack `Cobblemon-RLM-music` est **activé** dans Options → Resource Packs
-2. Le pack a peut-être été désactivé automatiquement si `pack_format` était incorrect
-3. Vérifiez que le fichier `assets/rp_music/sounds.json` est présent
-4. Testez avec `/playsound rp_music:corvault_battle record @p`
+1. Vérifiez que le mod est aussi installé **côté client**
+2. Vérifiez le volume **Jukebox/Blocs musicaux** dans Options → Musique et sons
+3. Testez avec `/playsound pokemon_disc:music_disc.corvault_battle record @p`
 
 </details>
 
 <details>
-<summary><b>🏷️ Le nom du disque affiche la clé brute (<code>item.dp_music.xxx</code>)</b></summary>
+<summary><b>🧩 Les crafts n'apparaissent pas</b></summary>
 
-Le composant `minecraft:item_name` dans la recette doit utiliser le format :
-```json
-"minecraft:item_name": "{\"translate\":\"item.dp_music.xxx\"}"
-```
-Et non pas simplement `"item.dp_music.xxx"` (string littérale).
-
-</details>
-
-<details>
-<summary><b>🎨 Les textures n'apparaissent pas</b></summary>
-
-1. Appuyez sur **F3+T** pour recharger les resource packs
-2. Vérifiez que les fichiers PNG existent dans `assets/pokemon_disc/textures/item/discs/`
-3. Vérifiez que `assets/minecraft/models/item/music_disc_13.json` contient les overrides `custom_model_data`
+1. Vérifiez que le mod est installé **côté serveur**
+2. Consultez les logs : `logs/latest.log` (cherchez `pokemon_disc`)
 
 </details>
 
