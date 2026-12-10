@@ -1,0 +1,170 @@
+{
+  "music_disc.corvault_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/corvault_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.cynthia_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/cynthia_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.dianthea_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/dianthea_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.djm_dialga_final_theme": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/djm_dialga_final_theme",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.elsa_mina_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/elsa_mina_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.final_boss_ev": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/final_boss_ev",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.gladio_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/gladio_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.guzma_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/guzma_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.gym_battle_eb": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/gym_battle_eb",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.gym_battle_sl": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/gym_battle_sl",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.iris_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/iris_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.jacinthe_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/jacinthe_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.penny_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/penny_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.red_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/red_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.red_blue_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/red_blue_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.teamstar_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/teamstar_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.timmy_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/timmy_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.travis_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/travis_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.ultranecrozma_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/ultranecrozma_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.volo_battle": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/volo_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.zacian_illusion": {
+    "sounds": [
+      {
+        "name": "pokemon_disc:records/zacian_illusion",
+        "stream": true
+      }
+    ]
+  }
+}

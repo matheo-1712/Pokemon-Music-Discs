@@ -1,0 +1,8 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+// Minecraft vanilla uniquement : le code ici ne dépend d'aucun loader.
+neoForge {
+    neoFormVersion = project.neoform_version
+}
