@@ -1,12 +1,13 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Pokémon Music Discs Logo"/>
 
-Pokémon Music Discs is an open source Minecraft mod which adds 23 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
+Pokémon Music Discs is an open source Minecraft mod which adds 29 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
 
 ## Features
 
-- **23 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
+- **29 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
 - **Just like vanilla discs**: they play in a jukebox, show their title, power a comparator and fade out as you walk away
 - **Craftable in survival** with paper, the game's item and an ingredient of their own
+- **Biome music**: Pokémon music depending on the biome, with a toast showing its title and its own volume slider in Options > Music & Sounds. Biomes without a track yet keep Minecraft's music
 - Translated into **English** and **French**, with the official character names
 - Works on its own or with **Cobblemon**
 
@@ -32,12 +33,15 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 ## Discs
 
 <details>
-<summary><b>Diamond and Pearl (DP)</b> — 3 discs, game item: Light Blue Wool</summary>
+<summary><b>Diamond and Pearl (DP)</b> — 6 discs, game item: Light Blue Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
 | Battle! Cynthia | Diamond |
 | Eterna Forest | Oak Sapling |
+| Lake | Lily Pad |
+| Route 201 | Wheat Seeds |
+| Route 203 | Dandelion |
 | Trainer Battle | Iron Ingot |
 
 </details>
@@ -52,20 +56,31 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Black 2 and White 2 (B2W2)</b> — 1 disc, game item: Black Wool</summary>
+<summary><b>Black and White (BW)</b> — 1 disc, game item: Gray Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
-| Battle! Iris | Dragon's Breath |
+| Route 1 | Poppy |
 
 </details>
 
 <details>
-<summary><b>X and Y (XY)</b> — 1 disc, game item: Blue Wool</summary>
+<summary><b>Black 2 and White 2 (B2W2)</b> — 2 discs, game item: Black Wool</summary>
+
+| Disc | Ingredient |
+|---|---|
+| Battle! Iris | Dragon's Breath |
+| White Forest | Birch Sapling |
+
+</details>
+
+<details>
+<summary><b>X and Y (XY)</b> — 2 discs, game item: Blue Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
 | Battle! Diantha | Purple Dye |
+| Santalune Forest | Jungle Sapling |
 
 </details>
 

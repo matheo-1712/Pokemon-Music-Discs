@@ -57,7 +57,7 @@ subprojects {
 
 tasks.register('convertirMusiques', Exec) {
     group = 'pokemon discs'
-    description = 'Convertit les source.* des disques en musique.ogg mono (tools/convertir-mono.ps1).'
+    description = 'Convertit en .ogg mono les pistes des disques et des biomes (tools/convertir-mono.ps1).'
     commandLine 'powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', file('tools/convertir-mono.ps1')
 }
 

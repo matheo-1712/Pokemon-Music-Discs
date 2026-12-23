@@ -39,6 +39,26 @@ def check_common(jar, names):
     tagged = json.loads(jar.read("data/c/tags/item/music_discs.json"))["values"]
     if sorted(tagged) != [f"{MOD_ID}:{d}" for d in discs]:
         raise ValueError("c:music_discs does not list exactly the mod's discs")
+
+    # Biome music: biome -> sound -> ogg, and the title shown when it starts.
+    english = json.loads(jar.read(f"assets/{MOD_ID}/lang/en_us.json"))
+    for name in names:
+        if name.startswith(f"assets/{MOD_ID}/biomes/") and name.endswith(".json"):
+            for music in json.loads(jar.read(name))["musics"]:
+                sound = music.split(":", 1)[1]
+                if not music.startswith(f"{MOD_ID}:"):
+                    continue  # a sound from Minecraft or another mod
+                if sound not in sounds:
+                    raise ValueError(f"{name}: sound {sound} missing from sounds.json")
+                if f"biome_music.{MOD_ID}.{sound}" not in english:
+                    raise ValueError(f"{name}: {sound} has no title")
+                for entry in sounds[sound]["sounds"]:
+                    namespace, path = entry["name"].split(":", 1)
+                    jar.getinfo(f"assets/{namespace}/sounds/{path}.ogg")
+
+    mixins = json.loads(jar.read(f"{MOD_ID}.mixins.json"))
+    for mixin in mixins["client"]:
+        jar.getinfo(f"{mixins['package'].replace('.', '/')}/{mixin}.class")
     return discs
 
 
@@ -52,6 +72,10 @@ def verify_fabric(path, version):
         for entry in metadata["entrypoints"]["main"]:
             name = entry["value"] if isinstance(entry, dict) else entry
             jar.getinfo(name.replace(".", "/") + ".class")
+        if f"{MOD_ID}.mixins.json" not in metadata["mixins"]:
+            raise ValueError("Mixins not declared in fabric.mod.json")
+        # Without it, the mixins cannot find Minecraft's production names and the game crashes.
+        jar.getinfo(json.loads(jar.read(f"{MOD_ID}.mixins.json"))["refmap"])
         if any(n.startswith("fr/matheo/pokemondisc/neoforge/") for n in names):
             raise ValueError("NeoForge classes bundled in the Fabric jar")
     print(f"Verified Fabric {version} ({len(discs)} discs): {path}")
@@ -65,6 +89,8 @@ def verify_neoforge(path, version):
         if not re.search(rf'^modId = "{MOD_ID}"$', toml, re.M) or \
                 not re.search(rf'^version = "{re.escape(version)}"$', toml, re.M):
             raise ValueError("NeoForge jar ID/version does not match the requested release")
+        if f'config = "{MOD_ID}.mixins.json"' not in toml:
+            raise ValueError("Mixins not declared in neoforge.mods.toml")
         jar.getinfo("fr/matheo/pokemondisc/neoforge/PokemonDiscsNeoForge.class")
         if any(n.startswith("fr/matheo/pokemondisc/fabric/") for n in names):
             raise ValueError("Fabric classes bundled in the NeoForge jar")

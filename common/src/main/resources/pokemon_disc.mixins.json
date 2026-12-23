@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.matheo.pokemondisc.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "LevelRendererAccessor",
+    "MusicManagerMixin",
+    "OptionsMixin",
+    "SoundEngineAccessor",
+    "SoundEngineMixin",
+    "SoundManagerAccessor",
+    "SoundOptionsScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -23,6 +23,22 @@
 // Sont générés : la liste des disques pour le code (DiscList), l'item, son modèle et sa texture,
 // le son et sounds.json, le jukebox_song (durée lue dans le .ogg), la recette, les traductions et
 // le tag c:music_discs.
+//
+// Musiques de biome, un fichier par biome :
+//
+//   biomes/<namespace>/<biome>.json      { "musics": ["route_1", "eterna_forest"] }
+//   musiques/<piste>.ogg                 les pistes (tools/convertir-mono.ps1)
+//   musiques/sources/<piste>.*           facultatif : les pistes d'origine, ignorées ici
+//   musiques/titres.json                 facultatif : le titre affiché en jeu quand la piste démarre,
+//                                          { "route_1": { "en_us": "Route 1", "fr_fr": "Route 1" } }
+//                                          ou { "route_1": "Route 1" } pour toutes les langues ;
+//                                          à défaut, le titre du disque ou le nom du fichier
+//
+// Chaque musique est une piste de musiques/ ; à défaut, le disque du même nom (sa musique n'est pas
+// embarquée deux fois) ; ou l'ID complet d'un son existant (minecraft:music.overworld.meadow).
+// Une piste introuvable est signalée puis ignorée : un biome sans piste garde la musique de Minecraft.
+// Sont générés : le son pokemon_disc:music.<piste> et assets/pokemon_disc/biomes/<namespace>/<biome>.json,
+// la liste des sons de chaque biome, lue en jeu par BiomeMusicPlayer.
 
 import groovy.json.JsonGenerator
 import groovy.json.JsonSlurper
@@ -31,14 +47,18 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 def discsDir = rootProject.file('discs')
+def biomesDir = rootProject.file('biomes')
+def musicDir = rootProject.file('musiques')
 def resourcesOut = layout.buildDirectory.dir('generated/discs/resources')
 def javaOut = layout.buildDirectory.dir('generated/discs/java')
 
 def generateDiscs = tasks.register('generateDiscs') {
     group = 'pokemon discs'
-    description = 'Génère les ressources et la liste des disques depuis discs/<jeu>/<disque>/.'
+    description = 'Génère les ressources des disques (discs/) et des musiques de biome (biomes/, musiques/).'
     // Les sources d'origine (source.*) ne servent qu'au script de conversion.
     inputs.files(fileTree(discsDir) { exclude '**/source.*' })
+    inputs.files(fileTree(biomesDir) { include '*/**/*.json' })
+    inputs.files(fileTree(musicDir) { include '*.ogg', 'titres.json' })
     outputs.dir(resourcesOut)
     outputs.dir(javaOut)
 
@@ -101,6 +121,15 @@ def generateDiscs = tasks.register('generateDiscs') {
             languages.addAll(disc.data.title.keySet())
         }
 
+        // Titres des pistes de biome -> [langue: titre]
+        def titlesFile = new File(musicDir, 'titres.json')
+        def trackTitles = (titlesFile.exists() ? slurper.parse(titlesFile, 'UTF-8') : [:]).collectEntries { track, title ->
+            if (title instanceof String) title = [en_us: title]
+            if (!(title instanceof Map) || !title.en_us) throw new GradleException("musiques/titres.json : titre \"en_us\" manquant pour \"${track}\"")
+            languages.addAll(title.keySet())
+            [(track): title]
+        }
+
         // Copie une texture dans le jar (une seule fois par chemin) et renvoie son ID.
         def useTexture = { File png, String path ->
             def target = new File(res, "assets/pokemon_disc/textures/item/${path}.png")
@@ -159,6 +188,69 @@ def generateDiscs = tasks.register('generateDiscs') {
                 lang[language]["jukebox_song.pokemon_disc.${disc.name}".toString()] = prefix ? "${prefix} - ${title}".toString() : title
             }
         }
+
+        // Musiques de biome
+        def missing = new TreeSet<String>()
+        def tracks = new TreeSet<String>()
+        // Déclare le son d'une piste et renvoie son ID, ou null si elle n'existe pas encore.
+        def useTrack = { String track ->
+            def ogg = new File(musicDir, "${track}.ogg")
+            def path
+            if (ogg.exists()) {
+                path = "pokemon_disc:music/${track}"
+            } else if (discs.any { it.name == track }) {
+                path = "pokemon_disc:records/${track}"
+            } else {
+                missing << track
+                return null
+            }
+            if (tracks.add(track)) {
+                if (ogg.exists()) {
+                    readOgg(ogg)    // vérifie que c'est bien du Vorbis ; la stéréo ne gêne pas ici
+                    project.copy { from ogg; into new File(res, 'assets/pokemon_disc/sounds/music') }
+                }
+                sounds["music.${track}".toString()] = [sounds: [[name: path, stream: true]]]
+                // Titre de titres.json, sinon celui du disque, sinon « route_1 » -> « Route 1 »
+                def title = trackTitles[track]
+                languages.each { language ->
+                    lang[language]["biome_music.pokemon_disc.music.${track}".toString()] = title ? (title[language] ?: title.en_us)
+                            : lang[language]["jukebox_song.pokemon_disc.${track}".toString()]
+                            ?: track.split('_').findAll()*.capitalize().join(' ')
+                }
+            }
+            "pokemon_disc:music.${track}".toString()
+        }
+        int biomeCount = 0
+        def biomeFiles = fileTree(biomesDir) { include '*/**/*.json' }.files.sort { it.path }
+        biomeFiles.each { file ->
+            def path = biomesDir.toPath().relativize(file.toPath()).toString().replace('\\', '/')
+            def where = "biomes/${path}"
+            if (!(path ==~ /[a-z0-9_.-]+\/[a-z0-9_.\/-]+\.json/)) throw new GradleException("${where} : nom invalide (biomes/<namespace>/<biome>.json, en minuscules)")
+            def musics = slurper.parse(file, 'UTF-8').musics
+            if (!(musics instanceof List)) throw new GradleException("${where} : \"musics\" manquant ({ \"musics\": [\"route_1\"] })")
+            def ids = musics.unique(false).collect { music ->
+                if (music ==~ /[a-z0-9_.-]+:[a-z0-9_.\/-]+/) return music
+                if (!(music ==~ /[a-z0-9_]+/)) throw new GradleException("${where} : musique invalide \"${music}\" (a-z, 0-9 et _ uniquement)")
+                useTrack(music)
+            }.findAll()
+            if (ids) {
+                write(new File(res, "assets/pokemon_disc/biomes/${path}"), [musics: ids])
+                biomeCount++
+            }
+        }
+        if (missing) logger.warn("Pistes de biome manquantes dans musiques/ : ${missing.join(', ')}")
+
+        // Curseur ajouté à Options > Musique et sons
+        def volumeName = [en_us: 'Biome Music', fr_fr: 'Musiques de biome']
+        def volumeTooltip = [en_us: "Pokémon music played in each biome. When off, Minecraft's own music plays instead.",
+                             fr_fr: 'Musiques Pokémon jouées selon le biome. Désactivé, la musique de Minecraft les remplace.']
+        def toastHeader = [en_us: 'Now Playing', fr_fr: 'Musique en cours']
+        languages.each { language ->
+            lang[language]['options.pokemon_disc.biome_music'] = volumeName[language] ?: volumeName.en_us
+            lang[language]['biome_music.pokemon_disc.toast'] = toastHeader[language] ?: toastHeader.en_us
+            lang[language]['options.pokemon_disc.biome_music.tooltip'] = volumeTooltip[language] ?: volumeTooltip.en_us
+        }
+
         def itemName = [en_us: 'Music Disc', fr_fr: 'Disque de musique']
         languages.each { language ->
             discs.each { lang[language]["item.pokemon_disc.${it.name}".toString()] = itemName[language] ?: itemName.en_us }
@@ -183,7 +275,7 @@ ${discs.collect { "            \"${it.name}\"" }.join(',\n')}
     }
 }
 """, 'UTF-8')
-        logger.lifecycle("${discs.size()} disques générés depuis ${discs*.game.unique().size()} jeux")
+        logger.lifecycle("${discs.size()} disques générés depuis ${discs*.game.unique().size()} jeux, ${tracks.size()} pistes pour ${biomeCount} biomes sur ${biomeFiles.size()}")
     }
 }
 

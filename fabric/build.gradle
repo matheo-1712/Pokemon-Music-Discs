@@ -9,4 +9,17 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 
+loom {
+    mixin {
+        defaultRefmapName = "${mod_id}.refmap.json"
+    }
+}
+
+// Les mixins sont définis dans common ; seul Fabric (noms intermediary en production) a besoin de la refmap.
+tasks.named('processResources', ProcessResources) {
+    filesMatching("${mod_id}.mixins.json") {
+        filter { String line -> line.replace('"required": true,', "\"required\": true,\n  \"refmap\": \"${mod_id}.refmap.json\",") }
+    }
+}
+
 apply from: rootProject.file('gradle/publish.gradle')

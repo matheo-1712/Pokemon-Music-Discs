@@ -1,4 +1,4 @@
-﻿# Prépare la piste de chaque disque pour Minecraft : musique.ogg en Vorbis, mono, 44,1 kHz.
+﻿# Prépare les pistes des disques et des biomes pour Minecraft : Ogg Vorbis, mono, 44,1 kHz.
 #
 # Pour chaque dossier discs\<jeu>\<disque>\ :
 # - s'il contient une source (source.mp3, source.flac, source.wav...), elle est convertie en
@@ -8,6 +8,9 @@
 # Les fichiers qu'il reste à créer pour que le disque existe (disque.json, jeu.json) sont
 # signalés. Sans texture.png, le disque prend celle par défaut de son jeu ou de discs\.
 #
+# Musiques de biome : chaque musiques\sources\<piste>.* devient musiques\<piste>.ogg, et les pistes
+# citées dans biomes\ qui n'existent pas encore sont signalées.
+#
 # Pourquoi mono : Minecraft (OpenAL) ne spatialise que les sons mono. Une piste stéréo s'entend à
 # plein volume partout dans le monde, au lieu de baisser puis de se couper au-delà de 64 blocs du
 # jukebox comme un disque vanilla. Le build refuse d'ailleurs les pistes stéréo.
@@ -16,7 +19,9 @@
 # Nécessite ffmpeg (winget install Gyan.FFmpeg). Recompiler le mod ensuite (gradlew build).
 
 param(
-    [string]$Discs = (Join-Path $PSScriptRoot '..\discs')
+    [string]$Discs = (Join-Path $PSScriptRoot '..\discs'),
+    [string]$Biomes = (Join-Path $PSScriptRoot '..\biomes'),
+    [string]$Music = (Join-Path $PSScriptRoot '..\musiques')
 )
 
 # Accents lisibles aussi dans la console de Gradle et d'IntelliJ (UTF-8).
@@ -77,6 +82,30 @@ foreach ($dir in Get-ChildItem $Discs -Directory | Get-ChildItem -Directory) {
     if (-not (Test-Path (Join-Path $dir.FullName 'texture.png'))) {
         Write-Host "    $label : pas de texture.png, la texture par défaut sera utilisée"
     }
+}
+
+# Musiques de biome
+$sources = Get-ChildItem (Join-Path $Music 'sources') -File -ErrorAction SilentlyContinue |
+    Where-Object { $audio -contains $_.Extension.ToLower() }
+foreach ($source in $sources) {
+    $ogg = Join-Path $Music "$($source.BaseName).ogg"
+    if ($source.BaseName -cnotmatch '^[a-z0-9_]+$') {
+        Write-Host "ERR musiques\sources\$($source.Name) : nom invalide (a-z, 0-9 et _ uniquement)" -ForegroundColor Red
+    } elseif ((-not (Test-Path $ogg) -or $source.LastWriteTime -gt (Get-Item $ogg).LastWriteTime) -and
+            (Convert-Track $source.FullName $ogg)) {
+        Write-Host "OK  musiques\$($source.BaseName).ogg" -ForegroundColor Green
+        $done++
+    }
+}
+
+# Une piste citée peut être un fichier de musiques\, un disque du même nom ou un son existant (avec « : »).
+$discNames = @(Get-ChildItem $Discs -Directory | Get-ChildItem -Directory | ForEach-Object { $_.Name })
+$missingTracks = Get-ChildItem $Biomes -Recurse -File -Filter '*.json' -ErrorAction SilentlyContinue |
+    ForEach-Object { (Get-Content $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).musics } |
+    Where-Object { $_ -notmatch ':' -and $discNames -notcontains $_ -and -not (Test-Path (Join-Path $Music "$_.ogg")) } |
+    Sort-Object -Unique
+if ($missingTracks) {
+    Write-Host "    Pistes de biome manquantes dans musiques\sources\ : $($missingTracks -join ', ')" -ForegroundColor Yellow
 }
 
 if ($done -eq 0) {
