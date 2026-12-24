@@ -1,10 +1,10 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Pokémon Music Discs Logo"/>
 
-Pokémon Music Discs is an open source Minecraft mod which adds 29 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
+Pokémon Music Discs is an open source Minecraft mod which adds 31 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
 
 ## Features
 
-- **29 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
+- **31 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
 - **Just like vanilla discs**: they play in a jukebox, show their title, power a comparator and fade out as you walk away
 - **Craftable in survival** with paper, the game's item and an ingredient of their own
 - **Biome music**: Pokémon music depending on the biome, with a toast showing its title and its own volume slider in Options > Music & Sounds. Biomes without a track yet keep Minecraft's music
@@ -94,7 +94,7 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Sun and Moon (SM)</b> — 5 discs, game item: Orange Wool</summary>
+<summary><b>Sun and Moon (SM)</b> — 6 discs, game item: Orange Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
@@ -103,6 +103,7 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 | Battle! Guzma | Spider Eye |
 | League Battle | Blaze Powder |
 | Battle! Red & Blue | Lapis Lazuli |
+| Lush Jungle | Cocoa Beans |
 
 </details>
 
@@ -127,11 +128,12 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Legends: Arceus (PLA)</b> — 1 disc, game item: White Wool</summary>
+<summary><b>Legends: Arceus (PLA)</b> — 2 discs, game item: White Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
 | Battle! Volo | Amethyst Shard |
+| The Heartwood | Dark Oak Sapling |
 
 </details>
 

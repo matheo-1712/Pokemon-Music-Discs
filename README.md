@@ -1,10 +1,10 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Logo Pokémon Music Discs"/>
 
-Pokémon Music Discs est un mod Minecraft open source qui ajoute 29 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
+Pokémon Music Discs est un mod Minecraft open source qui ajoute 31 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
 
 ## Fonctionnalités
 
-- **29 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
+- **31 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
 - **Comme les disques vanilla** : se jouent dans un jukebox, affichent leur titre, donnent un signal au comparateur et s'entendent de moins en moins en s'éloignant
 - **Craftables en survie** avec du papier, l'item du jeu et un ingrédient propre au disque
 - **Musiques de biome** : une musique Pokémon selon le biome, avec son titre en notification et son propre curseur de volume dans Options > Musique et sons
@@ -94,7 +94,7 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Soleil et Lune (SL)</b> — 5 disques, item du jeu : Laine orange</summary>
+<summary><b>Soleil et Lune (SL)</b> — 6 disques, item du jeu : Laine orange</summary>
 
 | Disque | Ingrédient |
 |---|---|
@@ -103,6 +103,7 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 | Combat contre Guzma | Oeil d'araignée |
 | Combat de Ligue | Poudre de Blaze |
 | Combat contre Red et Blue | Lapis-lazuli |
+| Jungle Sombrefeuille | Fèves de cacao |
 
 </details>
 
@@ -127,11 +128,12 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Légendes Pokémon : Arceus (LPA)</b> — 1 disque, item du jeu : Laine blanche</summary>
+<summary><b>Légendes Pokémon : Arceus (LPA)</b> — 2 disques, item du jeu : Laine blanche</summary>
 
 | Disque | Ingrédient |
 |---|---|
 | Combat contre Percupio | Éclat d'améthyste |
+| Forêt Lointaine | Pousse de chêne noir |
 
 </details>
 
