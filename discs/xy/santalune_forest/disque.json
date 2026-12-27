@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Santalune Forest",
+    "fr_fr": "Forêt de Neuvartault"
+  },
+  "ingredient": "minecraft:jungle_sapling",
+  "comparator_output": 3
+}

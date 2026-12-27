@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Lake",
+    "fr_fr": "Lac"
+  },
+  "ingredient": "minecraft:lily_pad",
+  "comparator_output": 2
+}

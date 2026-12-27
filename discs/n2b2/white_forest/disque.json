@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "White Forest",
+    "fr_fr": "Forêt Blanche"
+  },
+  "ingredient": "minecraft:birch_sapling",
+  "comparator_output": 11
+}

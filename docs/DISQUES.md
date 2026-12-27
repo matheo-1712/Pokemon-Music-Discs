@@ -89,8 +89,8 @@ Le dossier `.run/` ajoute ces raccourcis au menu des configurations d'IntelliJ, 
 
 | Raccourci | Tâche Gradle | Rôle |
 |---|---|---|
-| Convertir les musiques (mono) | `convertirMusiques` | Convertit les `source.*` en `musique.ogg` mono |
-| Générer les disques | `:common:generateDiscs` | Régénère les ressources depuis `discs/` |
+| Convertir les musiques (mono) | `convertirMusiques` | Convertit en `.ogg` mono les `source.*` des disques et `musiques/sources/` |
+| Générer les disques | `:common:generateDiscs` | Régénère les ressources depuis `discs/`, `biomes/` et `musiques/` |
 | Compiler le mod | `build` | Construit les jars Fabric et NeoForge |
 | Lancer le jeu (NeoForge) | `:neoforge:runClient` | Client de test NeoForge |
 | Lancer le jeu (Fabric) | `:fabric:runClient` | Client de test Fabric |
@@ -104,10 +104,12 @@ Les jars sont générés dans `fabric/build/libs/` et `neoforge/build/libs/`.
 ```
 Pokemon-Music-Discs/
 ├── discs/                      # Les disques
+├── biomes/                     # Les musiques de chaque biome (voir BIOMES.md)
+├── musiques/                   # Les pistes des musiques de biome
 ├── common/                     # Code partagé par les deux loaders
 ├── fabric/                     # Enregistrement des items via Fabric API
 ├── neoforge/                   # Enregistrement des items via DeferredRegister
-├── gradle/discs.gradle         # Génère les ressources depuis discs/
+├── gradle/discs.gradle         # Génère les ressources depuis discs/, biomes/ et musiques/
 ├── gradle/publish.gradle       # Publication Modrinth / CurseForge
 ├── tools/convertir-mono.ps1    # Conversion des musiques en .ogg mono
 ├── .run/                       # Raccourcis IntelliJ

@@ -10,6 +10,7 @@
   "entrypoints": {
     "main": ["fr.matheo.pokemondisc.fabric.PokemonDiscsFabric"]
   },
+  "mixins": ["pokemon_disc.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": "*",

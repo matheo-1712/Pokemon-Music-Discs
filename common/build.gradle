@@ -7,5 +7,15 @@ neoForge {
     neoFormVersion = project.neoform_version
 }
 
-// Disques : discs/<jeu>/ -> ressources et liste générées (voir gradle/discs.gradle)
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    // Fournis à l'exécution par Fabric et NeoForge
+    compileOnly 'net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7'
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
+}
+
+// Disques et musiques de biome : discs/ et biomes/ -> ressources et liste générées (voir gradle/discs.gradle)
 apply from: rootProject.file('gradle/discs.gradle')
