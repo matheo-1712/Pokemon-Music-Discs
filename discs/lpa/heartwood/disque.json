@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "The Heartwood",
+    "fr_fr": "Forêt Lointaine"
+  },
+  "ingredient": "minecraft:dark_oak_sapling",
+  "comparator_output": 5
+}
