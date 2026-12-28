@@ -1,10 +1,10 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Pokémon Music Discs Logo"/>
 
-Pokémon Music Discs is an open source Minecraft mod which adds 31 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
+Pokémon Music Discs is an open source Minecraft mod which adds 37 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
 
 ## Features
 
-- **31 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
+- **37 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
 - **Just like vanilla discs**: they play in a jukebox, show their title, power a comparator and fade out as you walk away
 - **Craftable in survival** with paper, the game's item and an ingredient of their own
 - **Biome music**: Pokémon music depending on the biome, with a toast showing its title and its own volume slider in Options > Music & Sounds. Biomes without a track yet keep Minecraft's music
@@ -33,13 +33,14 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 ## Discs
 
 <details>
-<summary><b>Diamond and Pearl (DP)</b> — 6 discs, game item: Light Blue Wool</summary>
+<summary><b>Diamond and Pearl (DP)</b> — 7 discs, game item: Light Blue Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
 | Battle! Cynthia | Diamond |
 | Eterna Forest | Oak Sapling |
 | Lake | Lily Pad |
+| Mt. Coronet | Snowball |
 | Route 201 | Wheat Seeds |
 | Route 203 | Dandelion |
 | Trainer Battle | Iron Ingot |
@@ -56,20 +57,22 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Black and White (BW)</b> — 1 disc, game item: Gray Wool</summary>
+<summary><b>Black and White (BW)</b> — 2 discs, game item: Gray Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
 | Route 1 | Poppy |
+| Victory Road | Gold Ingot |
 
 </details>
 
 <details>
-<summary><b>Black 2 and White 2 (B2W2)</b> — 2 discs, game item: Black Wool</summary>
+<summary><b>Black 2 and White 2 (B2W2)</b> — 3 discs, game item: Black Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
 | Battle! Iris | Dragon's Breath |
+| Reversal Mountain | Magma Block |
 | White Forest | Birch Sapling |
 
 </details>
@@ -85,10 +88,11 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Omega Ruby and Alpha Sapphire (ORAS)</b> — 1 disc, game item: Green Wool</summary>
+<summary><b>Omega Ruby and Alpha Sapphire (ORAS)</b> — 2 discs, game item: Green Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
+| Mt. Chimney | Coal |
 | Battle! Wally | White Dye |
 
 </details>
@@ -117,10 +121,12 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Sword and Shield (SwSh)</b> — 3 discs, game item: Light Gray Wool</summary>
+<summary><b>Sword and Shield (SwSh)</b> — 5 discs, game item: Light Gray Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
+| Crown Tundra | Snow Block |
+| Freezington | Ice |
 | Battle! Gym Leader | Gold Ingot |
 | Battle! Bede | Honeycomb |
 | Zacian Illusion | Prismarine Crystals |

@@ -13,8 +13,8 @@ import net.minecraft.util.Mth;
  * catégorie en pause pendant ses combats), mais SoundEngineMixin l'affranchit du curseur « Musique ».
  */
 public class BiomeMusicSound extends AbstractTickableSoundInstance {
-    /** Durée d'un fondu complet, en ticks (3 s). */
-    private static final float STEP = 1.0F / 60.0F;
+    /** Durée d'un fondu complet, en ticks (0,5 s). */
+    private static final float STEP = 1.0F / 10.0F;
 
     private float fade = 0.0F;
     private float targetFade = 1.0F;

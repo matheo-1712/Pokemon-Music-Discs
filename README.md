@@ -1,10 +1,10 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Logo Pokémon Music Discs"/>
 
-Pokémon Music Discs est un mod Minecraft open source qui ajoute 31 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
+Pokémon Music Discs est un mod Minecraft open source qui ajoute 37 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
 
 ## Fonctionnalités
 
-- **31 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
+- **37 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
 - **Comme les disques vanilla** : se jouent dans un jukebox, affichent leur titre, donnent un signal au comparateur et s'entendent de moins en moins en s'éloignant
 - **Craftables en survie** avec du papier, l'item du jeu et un ingrédient propre au disque
 - **Musiques de biome** : une musique Pokémon selon le biome, avec son titre en notification et son propre curseur de volume dans Options > Musique et sons
@@ -33,13 +33,14 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 ## Disques
 
 <details>
-<summary><b>Diamant et Perle (DP)</b> — 6 disques, item du jeu : Laine bleu clair</summary>
+<summary><b>Diamant et Perle (DP)</b> — 7 disques, item du jeu : Laine bleu clair</summary>
 
 | Disque | Ingrédient |
 |---|---|
 | Combat contre Cynthia | Diamant |
 | Forêt de Vestigion | Pousse de chêne |
 | Lac | Nénuphar |
+| Mont Couronné | Boule de neige |
 | Route 201 | Graines de blé |
 | Route 203 | Pissenlit |
 | Combat contre un Dresseur | Lingot de fer |
@@ -56,20 +57,22 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Noir et Blanc (NB)</b> — 1 disque, item du jeu : Laine grise</summary>
+<summary><b>Noir et Blanc (NB)</b> — 2 disques, item du jeu : Laine grise</summary>
 
 | Disque | Ingrédient |
 |---|---|
 | Route 1 | Coquelicot |
+| Route Victoire | Lingot d'or |
 
 </details>
 
 <details>
-<summary><b>Noir 2 et Blanc 2 (N2B2)</b> — 2 disques, item du jeu : Laine noire</summary>
+<summary><b>Noir 2 et Blanc 2 (N2B2)</b> — 3 disques, item du jeu : Laine noire</summary>
 
 | Disque | Ingrédient |
 |---|---|
 | Combat contre Iris | Souffle de dragon |
+| Mont Renenvers | Bloc de magma |
 | Forêt Blanche | Pousse de bouleau |
 
 </details>
@@ -85,10 +88,11 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Rubis Oméga et Saphir Alpha (ROSA)</b> — 1 disque, item du jeu : Laine verte</summary>
+<summary><b>Rubis Oméga et Saphir Alpha (ROSA)</b> — 2 disques, item du jeu : Laine verte</summary>
 
 | Disque | Ingrédient |
 |---|---|
+| Mont Chimnée | Charbon |
 | Combat contre Timmy | Teinture blanche |
 
 </details>
@@ -117,10 +121,12 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Épée et Bouclier (EB)</b> — 3 disques, item du jeu : Laine gris clair</summary>
+<summary><b>Épée et Bouclier (EB)</b> — 5 disques, item du jeu : Laine gris clair</summary>
 
 | Disque | Ingrédient |
 |---|---|
+| Couronneige | Bloc de neige |
+| Hameau Gelé | Glace |
 | Combat contre un Champion d'Arène | Lingot d'or |
 | Combat contre Travis | Rayon de miel |
 | Illusion de Zacian | Cristaux de prismarine |

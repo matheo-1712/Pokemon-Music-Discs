@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Crown Tundra",
+    "fr_fr": "Couronneige"
+  },
+  "ingredient": "minecraft:snow_block",
+  "comparator_output": 9
+}

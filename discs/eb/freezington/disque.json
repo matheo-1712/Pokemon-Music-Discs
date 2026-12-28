@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Freezington",
+    "fr_fr": "Hameau Gelé"
+  },
+  "ingredient": "minecraft:ice",
+  "comparator_output": 9
+}
