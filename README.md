@@ -1,10 +1,10 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Logo Pokémon Music Discs"/>
 
-Pokémon Music Discs est un mod Minecraft open source qui ajoute 31 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
+Pokémon Music Discs est un mod Minecraft open source qui ajoute 32 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
 
 ## Fonctionnalités
 
-- **31 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
+- **32 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
 - **Comme les disques vanilla** : se jouent dans un jukebox, affichent leur titre, donnent un signal au comparateur et s'entendent de moins en moins en s'éloignant
 - **Craftables en survie** avec du papier, l'item du jeu et un ingrédient propre au disque
 - **Musiques de biome** : une musique Pokémon selon le biome, avec son titre en notification et son propre curseur de volume dans Options > Musique et sons
@@ -33,13 +33,14 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 ## Disques
 
 <details>
-<summary><b>Diamant et Perle (DP)</b> — 6 disques, item du jeu : Laine bleu clair</summary>
+<summary><b>Diamant et Perle (DP)</b> — 7 disques, item du jeu : Laine bleu clair</summary>
 
 | Disque | Ingrédient |
 |---|---|
 | Combat contre Cynthia | Diamant |
 | Forêt de Vestigion | Pousse de chêne |
 | Lac | Nénuphar |
+| Mont Couronné | Boule de neige |
 | Route 201 | Graines de blé |
 | Route 203 | Pissenlit |
 | Combat contre un Dresseur | Lingot de fer |
