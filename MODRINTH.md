@@ -1,13 +1,13 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Pokémon Music Discs Logo"/>
 
-Pokémon Music Discs is an open source Minecraft mod which adds 37 music discs from the Pokémon games: champion, rival and boss battles, plus some background themes. They work exactly like vanilla discs.
+Pokémon Music Discs is an open source Minecraft mod which adds 39 music discs from the Pokémon games: champion, rival and boss battles, plus town, route and dungeon themes. They work exactly like vanilla discs, and the world gets its own Pokémon music too, depending on the biome you are in.
 
 ## Features
 
-- **37 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
+- **39 discs** sorted by game, from Diamond and Pearl to Legends: Z-A
 - **Just like vanilla discs**: they play in a jukebox, show their title, power a comparator and fade out as you walk away
 - **Craftable in survival** with paper, the game's item and an ingredient of their own
-- **Biome music**: Pokémon music depending on the biome, with a toast showing its title and its own volume slider in Options > Music & Sounds. Biomes without a track yet keep Minecraft's music
+- **Biome music**: 17 Pokémon tracks play in 28 biomes, with their own volume slider
 - Translated into **English** and **French**, with the official character names
 - Works on its own or with **Cobblemon**
 
@@ -23,6 +23,41 @@ The mod goes **on the server and on every player**: items and recipes live on th
 ## Installation
 
 Download the latest version for your loader and drop the `.jar` into your `mods` folder.
+
+## Biome music
+
+Explore the world with a Pokémon soundtrack: **17 tracks in 28 biomes**, and every one of them is also a disc you can craft.
+
+- **Several tracks per biome**: one is picked at random, and never the same twice in a row when there is a choice
+- **Smooth transitions**: the music fades when you settle in a new biome, and keeps playing while you fly or travel fast
+- **Its own volume slider**, in Options > Music & Sounds. Set it to 0 to get Minecraft's music back
+- **A toast** shows the title when a track starts
+- **Jukeboxes come first**: the biome music fades as you get closer to a playing disc
+
+Biomes without a track yet keep Minecraft's music.
+
+<details>
+<summary><b>Tracks by biome</b></summary>
+
+| Biomes | Tracks |
+|---|---|
+| Plains | Route 201 (DP), Route 203 (DP), Route 1 (BW) |
+| Forest, Birch Forest, Old Growth Birch Forest | White Forest (B2W2) |
+| Dark Forest | Eterna Forest (DP), Santalune Forest (XY), The Heartwood (PLA) |
+| Jungle, Sparse Jungle, Bamboo Jungle | Santalune Forest (XY), Lush Jungle (SM) |
+| River | Lake (DP) |
+| Frozen River | Lake (DP), Freezington (SwSh) |
+| Beach, Stony Shore | Undella Town (Winter) (BW) |
+| Snowy Beach | Freezington (SwSh), Undella Town (Winter) (BW) |
+| Snowy Plains, Snowy Taiga, Ice Spikes, Frozen Ocean, Deep Frozen Ocean | Freezington (SwSh) |
+| Snowy Slopes, Grove, Jagged Peaks, Frozen Peaks | Mt. Coronet (DP), Reversal Mountain (B2W2), Victory Road (BW), Crown Tundra (SwSh), Mt. Chimney (ORAS) |
+| Stony Peaks | Reversal Mountain (B2W2), Victory Road (BW), Mt. Chimney (ORAS) |
+| Windswept Hills, Windswept Gravelly Hills | Mt. Chimney (ORAS) |
+| Badlands, Eroded Badlands, Wooded Badlands | Vast Poni Canyon (SM) |
+
+</details>
+
+Want to change the tracks? A resource pack can replace the list of any biome, including biomes from other mods. See the [biome music guide](https://github.com/matheo-1712/Pokemon-Music-Discs/blob/master/docs/BIOMES.md) (in French).
 
 ## Crafting
 
@@ -57,11 +92,12 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Black and White (BW)</b> — 2 discs, game item: Gray Wool</summary>
+<summary><b>Black and White (BW)</b> — 3 discs, game item: Gray Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
 | Route 1 | Poppy |
+| Undella Town (Winter) | Sand |
 | Victory Road | Gold Ingot |
 
 </details>
@@ -98,7 +134,7 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 </details>
 
 <details>
-<summary><b>Sun and Moon (SM)</b> — 6 discs, game item: Orange Wool</summary>
+<summary><b>Sun and Moon (SM)</b> — 7 discs, game item: Orange Wool</summary>
 
 | Disc | Ingredient |
 |---|---|
@@ -108,6 +144,7 @@ In creative mode, the discs are in the **Tools & Utilities** tab, right after th
 | League Battle | Blaze Powder |
 | Battle! Red & Blue | Lapis Lazuli |
 | Lush Jungle | Cocoa Beans |
+| Vast Poni Canyon | Terracotta |
 
 </details>
 
