@@ -1,10 +1,10 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Logo Pokémon Music Discs"/>
 
-Pokémon Music Discs est un mod Minecraft open source qui ajoute 32 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
+Pokémon Music Discs est un mod Minecraft open source qui ajoute 34 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
 
 ## Fonctionnalités
 
-- **32 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
+- **34 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
 - **Comme les disques vanilla** : se jouent dans un jukebox, affichent leur titre, donnent un signal au comparateur et s'entendent de moins en moins en s'éloignant
 - **Craftables en survie** avec du papier, l'item du jeu et un ingrédient propre au disque
 - **Musiques de biome** : une musique Pokémon selon le biome, avec son titre en notification et son propre curseur de volume dans Options > Musique et sons
@@ -57,20 +57,22 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Noir et Blanc (NB)</b> — 1 disque, item du jeu : Laine grise</summary>
+<summary><b>Noir et Blanc (NB)</b> — 2 disques, item du jeu : Laine grise</summary>
 
 | Disque | Ingrédient |
 |---|---|
 | Route 1 | Coquelicot |
+| Route Victoire | Lingot d'or |
 
 </details>
 
 <details>
-<summary><b>Noir 2 et Blanc 2 (N2B2)</b> — 2 disques, item du jeu : Laine noire</summary>
+<summary><b>Noir 2 et Blanc 2 (N2B2)</b> — 3 disques, item du jeu : Laine noire</summary>
 
 | Disque | Ingrédient |
 |---|---|
 | Combat contre Iris | Souffle de dragon |
+| Mont Renenvers | Bloc de magma |
 | Forêt Blanche | Pousse de bouleau |
 
 </details>

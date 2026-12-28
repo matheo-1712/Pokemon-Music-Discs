@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en_us": "Victory Road",
+    "fr_fr": "Route Victoire"
+  },
+  "ingredient": "minecraft:gold_ingot",
+  "comparator_output": 2
+}

@@ -12,6 +12,7 @@ import fr.matheo.pokemondisc.mixin.LevelRendererAccessor;
 import fr.matheo.pokemondisc.mixin.SoundEngineAccessor;
 import fr.matheo.pokemondisc.mixin.SoundManagerAccessor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
@@ -21,6 +22,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,13 +38,30 @@ public final class BiomeMusicPlayer {
     private static final Logger LOGGER = LoggerFactory.getLogger(PokemonDiscs.MODID);
     /** Pause entre deux morceaux, en ticks (1 s). */
     private static final int DELAY = 20;
+    /** Temps à passer dans un biome aux autres musiques avant d'en changer, en ticks (5 s). */
+    private static final int SETTLE_TIME = 100;
+    /** Vitesse, en blocs par tick, au-dessus de laquelle on ne fait que passer (10 blocs par seconde). */
+    private static final double FAST = 0.5;
+    /** Déplacement en un tick, en blocs, au-delà duquel c'est une téléportation. */
+    private static final double TELEPORT = 10.0;
     /** Portée d'un jukebox, en blocs (volume 4 x 16, voir {@code SimpleSoundInstance.forJukeboxSong}). */
     private static final double JUKEBOX_RANGE = 64.0;
     private static final RandomSource RANDOM = RandomSource.create();
 
     private static BiomeMusicSound current;
+    /** Biome dont on joue les musiques : pas forcément celui où l'on est, voir {@link #updateBiome}. */
     private static ResourceLocation biome;
     private static List<ResourceLocation> musics = List.of();
+    /** Dernier biome traversé, ses musiques, et depuis combien de ticks on y est sans aller vite. */
+    private static ResourceLocation visited;
+    private static List<ResourceLocation> visitedMusics = List.of();
+    private static int settled;
+    private static ClientLevel lastLevel;
+    private static Vec3 lastPosition;
+    /** Vitesse lissée du joueur, en blocs par tick. */
+    private static double speed;
+    /** Téléportation, changement de dimension : le biome d'arrivée compte tout de suite. */
+    private static boolean teleported;
     /** Morceaux en train de s'éteindre : ils reprennent où ils en étaient si on revient dans leur biome. */
     private static final List<BiomeMusicSound> fadingOut = new ArrayList<>();
     private static ResourceLocation lastPlayed;
@@ -59,6 +78,11 @@ public final class BiomeMusicPlayer {
             current = null;
             biome = null;
             musics = List.of();
+            visited = null;
+            visitedMusics = List.of();
+            settled = 0;
+            lastLevel = null;
+            lastPosition = null;
             fadingOut.clear();
             announced = null;
             delay = 0;
@@ -71,23 +95,8 @@ public final class BiomeMusicPlayer {
             delay = DELAY;
         }
 
-        BlockPos pos = mc.player.blockPosition();
-        // Juste après un /tp le chunk n'est pas encore là et son biome serait faux.
-        if (mc.level.hasChunkAt(pos)) {
-            ResourceLocation here = mc.level.getBiome(pos).unwrapKey().map(ResourceKey::location).orElse(null);
-            if (!Objects.equals(here, biome)) {
-                biome = here;
-                musics = here == null ? List.of() : load(mc, here);
-                // On garde le morceau en cours s'il fait aussi partie des musiques du nouveau biome.
-                if (current != null && !musics.contains(current.getLocation())) {
-                    fadeOutCurrent();
-                }
-                if (current == null) {
-                    announced = null;
-                }
-                delay = 0; // nouveau biome : la musique démarre tout de suite
-            }
-        }
+        updateSpeed(mc);
+        updateBiome(mc);
 
         float jukeboxes = jukeboxAttenuation(mc, sounds);
         if (current != null) {
@@ -100,10 +109,66 @@ public final class BiomeMusicPlayer {
             delay = 0;
             return !fadingOut.isEmpty(); // Minecraft reprend la main une fois le fondu terminé
         }
-        if (current == null && delay-- <= 0) {
+        // Téléporté, chunk d'arrivée pas encore là : on attend de connaître le biome.
+        if (current == null && !teleported && delay-- <= 0) {
             play(mc, sounds, jukeboxes);
         }
         return true;
+    }
+
+    private static void updateSpeed(Minecraft mc) {
+        Vec3 position = mc.player.position();
+        double moved = lastPosition == null ? 0.0 : position.distanceTo(lastPosition);
+        if (mc.level != lastLevel || moved > TELEPORT) {
+            teleported = true;
+            speed = 0.0;
+        } else {
+            speed += (moved - speed) * 0.1;
+        }
+        lastLevel = mc.level;
+        lastPosition = position;
+    }
+
+    /**
+     * Un biome survolé ou à peine traversé ne change pas la musique : il faut y rester {@link #SETTLE_TIME}
+     * sans aller vite. Le changement est immédiat après une téléportation et quand rien ne joue.
+     */
+    private static void updateBiome(Minecraft mc) {
+        BlockPos pos = mc.player.blockPosition();
+        // Juste après un /tp le chunk n'est pas encore là : Minecraft répond « plaines ». Côté client,
+        // Level.hasChunkAt répond toujours true, il faut demander au ChunkSource.
+        if (!mc.level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
+            return;
+        }
+        ResourceLocation here = mc.level.getBiome(pos).unwrapKey().map(ResourceKey::location).orElse(null);
+        if (!Objects.equals(here, visited)) {
+            visited = here;
+            List<ResourceLocation> before = visitedMusics;
+            visitedMusics = here == null ? List.of() : load(mc, here);
+            if (!visitedMusics.equals(before)) {
+                settled = 0;
+            }
+        }
+        boolean now = teleported || current == null || visitedMusics.contains(current.getLocation());
+        teleported = false;
+        if (Objects.equals(here, biome)) {
+            settled = 0;
+            return;
+        }
+        settled = speed > FAST ? 0 : settled + 1;
+        if (!now && settled < SETTLE_TIME) {
+            return;
+        }
+        biome = here;
+        musics = visitedMusics;
+        settled = 0;
+        // On garde le morceau en cours s'il fait aussi partie des musiques du nouveau biome.
+        if (current != null && !musics.contains(current.getLocation())) {
+            fadeOutCurrent();
+        }
+        if (current == null) {
+            announced = null;
+        }
     }
 
     /**

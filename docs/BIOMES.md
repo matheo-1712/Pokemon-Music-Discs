@@ -73,7 +73,9 @@ Un titre trop long pour la notification est coupé avec « … ».
 
 - **Volume** : le curseur « Musiques de biome » est dans Options > Musique et sons. Il ne dépend que du volume principal, pas du curseur « Musique ». À 0, la musique de Minecraft revient. Sa valeur est enregistrée dans `config/pokemon_disc.json`.
 - **Notification** : le titre s'affiche en haut à droite quand une musique démarre. Une piste seule qui repasse en boucle n'est annoncée qu'une fois, jusqu'à ce qu'on quitte le biome.
-- **Changement de biome** : fondu de 3 secondes. Si on revient pendant le fondu, le morceau reprend là où il en était.
+- **Changement de biome** : la musique change après 5 secondes dans un biome qui a d'autres musiques, avec un fondu de 3 secondes. Si on revient avant la fin du fondu, le morceau continue.
+- **En vol ou à grande vitesse** (plus de 10 blocs par seconde) : le morceau en cours continue, quel que soit le biome survolé. S'il se termine, le suivant est celui du biome où l'on se trouve. Les 5 secondes démarrent quand on ralentit.
+- **Téléportation ou changement de dimension** : la musique change tout de suite.
 - **Jukebox** : la musique de biome baisse en s'approchant d'un jukebox qui joue, jusqu'à se taire à côté.
 - **Musique de Minecraft** : elle est coupée dans les biomes qui ont une musique. Elle garde la priorité pour l'Ender Dragon et les écrans qui ont leur propre musique.
 - **Resource packs** : un pack peut remplacer `assets/pokemon_disc/biomes/<namespace>/<biome>.json`. Les pistes du mod s'y écrivent `pokemon_disc:music.<piste>`.
