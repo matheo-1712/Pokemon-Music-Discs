@@ -1,10 +1,10 @@
 <img src="https://raw.githubusercontent.com/matheo-1712/Pokemon-Music-Discs/refs/heads/master/media/logo.png" alt="Logo Pokémon Music Discs"/>
 
-Pokémon Music Discs est un mod Minecraft open source qui ajoute 34 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
+Pokémon Music Discs est un mod Minecraft open source qui ajoute 37 disques de musique tirés des jeux Pokémon : combats de champions, de rivaux, de boss et musiques d'ambiance. Ils fonctionnent exactement comme les disques vanilla.
 
 ## Fonctionnalités
 
-- **34 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
+- **37 disques** rangés par jeu, de Diamant et Perle à Légendes Pokémon : Z-A
 - **Comme les disques vanilla** : se jouent dans un jukebox, affichent leur titre, donnent un signal au comparateur et s'entendent de moins en moins en s'éloignant
 - **Craftables en survie** avec du papier, l'item du jeu et un ingrédient propre au disque
 - **Musiques de biome** : une musique Pokémon selon le biome, avec son titre en notification et son propre curseur de volume dans Options > Musique et sons
@@ -88,10 +88,11 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Rubis Oméga et Saphir Alpha (ROSA)</b> — 1 disque, item du jeu : Laine verte</summary>
+<summary><b>Rubis Oméga et Saphir Alpha (ROSA)</b> — 2 disques, item du jeu : Laine verte</summary>
 
 | Disque | Ingrédient |
 |---|---|
+| Mont Chimnée | Charbon |
 | Combat contre Timmy | Teinture blanche |
 
 </details>
@@ -120,10 +121,12 @@ En créatif, les disques sont dans l'onglet **Outils et utilitaires**, juste apr
 </details>
 
 <details>
-<summary><b>Épée et Bouclier (EB)</b> — 3 disques, item du jeu : Laine gris clair</summary>
+<summary><b>Épée et Bouclier (EB)</b> — 5 disques, item du jeu : Laine gris clair</summary>
 
 | Disque | Ingrédient |
 |---|---|
+| Couronneige | Bloc de neige |
+| Hameau Gelé | Glace |
 | Combat contre un Champion d'Arène | Lingot d'or |
 | Combat contre Travis | Rayon de miel |
 | Illusion de Zacian | Cristaux de prismarine |

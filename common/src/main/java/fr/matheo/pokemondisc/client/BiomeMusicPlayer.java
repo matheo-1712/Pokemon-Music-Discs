@@ -38,8 +38,8 @@ public final class BiomeMusicPlayer {
     private static final Logger LOGGER = LoggerFactory.getLogger(PokemonDiscs.MODID);
     /** Pause entre deux morceaux, en ticks (1 s). */
     private static final int DELAY = 20;
-    /** Temps à passer dans un biome aux autres musiques avant d'en changer, en ticks (5 s). */
-    private static final int SETTLE_TIME = 100;
+    /** Temps à passer dans un biome aux autres musiques avant d'en changer, en ticks (1 s). */
+    private static final int SETTLE_TIME = 20;
     /** Vitesse, en blocs par tick, au-dessus de laquelle on ne fait que passer (10 blocs par seconde). */
     private static final double FAST = 0.5;
     /** Déplacement en un tick, en blocs, au-delà duquel c'est une téléportation. */
@@ -135,9 +135,7 @@ public final class BiomeMusicPlayer {
      */
     private static void updateBiome(Minecraft mc) {
         BlockPos pos = mc.player.blockPosition();
-        // Juste après un /tp le chunk n'est pas encore là : Minecraft répond « plaines ». Côté client,
-        // Level.hasChunkAt répond toujours true, il faut demander au ChunkSource.
-        if (!mc.level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
+        if (!isBiomeKnown(mc.level, pos)) {
             return;
         }
         ResourceLocation here = mc.level.getBiome(pos).unwrapKey().map(ResourceKey::location).orElse(null);
@@ -169,6 +167,22 @@ public final class BiomeMusicPlayer {
         if (current == null) {
             announced = null;
         }
+    }
+
+    /**
+     * Juste après un /tp les chunks ne sont pas encore là et Minecraft répond « plaines ». Il lit le biome
+     * jusqu'à 2 blocs autour de la position, donc parfois dans un chunk voisin. Côté client,
+     * {@code Level.hasChunkAt} répond toujours true : on demande au ChunkSource.
+     */
+    private static boolean isBiomeKnown(ClientLevel level, BlockPos pos) {
+        for (int x = -2; x <= 2; x += 4) {
+            for (int z = -2; z <= 2; z += 4) {
+                if (!level.getChunkSource().hasChunk(pos.getX() + x >> 4, pos.getZ() + z >> 4)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /**
